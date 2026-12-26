@@ -1,0 +1,36 @@
+# AG UI by adgzmn
+
+> Accessible, token-driven React and TypeScript UI components (`@covid-82/ag-ui`). Note: unrelated to the Agent-User Interaction Protocol (`@ag-ui/core`).
+
+- Showcase: https://agui.adgzmn.biz.id/
+- Documentation: https://agui.adgzmn.biz.id/docs
+- Coverage audit: https://agui.adgzmn.biz.id/audit
+- Repository: https://github.com/covid-82/ag-ui
+- npm package: `@covid-82/ag-ui`
+- License: MIT
+
+## Install
+
+```bash
+npm install @covid-82/ag-ui
+```
+
+## Quick usage
+
+```tsx
+import "@covid-82/ag-ui/tokens.css";
+import { Alert, Badge, Button, Card, Dialog, SkipLink, Tabs } from "@covid-82/ag-ui";
+```
+
+## Architecture
+
+- Monorepo managed with npm workspaces (`packages/ui` library + `apps/web` showcase).
+- CSS custom properties drive light/dark themes and 5 accent presets with WCAG AA/AAA foreground contrast tokens (`--accent-contrast`, `--danger-contrast`).
+- Built with `tsup` (ESM + CJS + `.d.ts`), tested with Vitest + `vitest-axe`, formatted/linted with Biome, versioned with Changesets.
+
+## Routes
+
+- `/` — Component showcase with live interactive previews and category filters.
+- `/components/<id>` — Individual component preview, props reference, and copyable code.
+- `/docs` — Installation, design tokens, theming, typography, and accessibility notes.
+- `/audit` — Matrix mapping 61 UI patterns against real web and mobile product needs.

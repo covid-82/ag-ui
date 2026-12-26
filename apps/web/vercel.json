@@ -1,0 +1,24 @@
+{
+  "buildCommand": "cd ../.. && npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/components/:id*", "destination": "/components/:id*/index.html" },
+    { "source": "/((?!assets/|favicon\\.svg|apple-touch-icon\\.svg|og-image\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
