@@ -20,7 +20,7 @@ export function SkipLink({
       target.setAttribute("tabindex", "-1");
     }
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ behavior: "smooth" });
+    target.scrollIntoView?.({ behavior: "smooth" });
   }
 
   return (
