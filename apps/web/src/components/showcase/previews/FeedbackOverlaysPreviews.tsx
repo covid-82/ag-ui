@@ -10,7 +10,6 @@ import {
   Mail,
   Package,
   Plus,
-  Send,
   Trash2,
   User,
   X,
