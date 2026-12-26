@@ -27,7 +27,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build:ui
       - name: Create Release PR or Publish to npm
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           publish: npm run release
           version: npm run version-packages
