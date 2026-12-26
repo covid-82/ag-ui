@@ -128,7 +128,7 @@ export function Example() {
     status: "Stable",
     version: "1.0.0",
     importName: "VisuallyHidden",
-    code: `import { VisuallyHidden } from "@adgzmn/ag-ui";
+    code: `import { VisuallyHidden } from "@covid-82/ag-ui";
 import { Trash2 } from "lucide-react";
 
 export function Example() {
@@ -158,7 +158,7 @@ export function Example() {
     status: "Stable",
     version: "1.0.0",
     importName: "SkipLink",
-    code: `import { SkipLink } from "@adgzmn/ag-ui";
+    code: `import { SkipLink } from "@covid-82/ag-ui";
 
 export function Example() {
   return <SkipLink targetId="main-content" />;

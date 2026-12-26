@@ -32,7 +32,7 @@ const routes = [
   {
     path: "/docs",
     title: "Documentation — AG UI",
-    description: "Installation, CSS tokens, theming, and accessibility guide for @adgzmn/ag-ui.",
+    description: "Installation, CSS tokens, theming, and accessibility guide for @covid-82/ag-ui.",
   },
   {
     path: "/audit",
@@ -43,7 +43,7 @@ const routes = [
   ...[...componentIds].sort().map((id) => ({
     path: `/components/${id}`,
     title: `${id} — AG UI Components`,
-    description: `Interactive preview, props, and usage example for the ${id} component in @adgzmn/ag-ui.`,
+    description: `Interactive preview, props, and usage example for the ${id} component in @covid-82/ag-ui.`,
   })),
 ];
 

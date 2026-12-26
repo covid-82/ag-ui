@@ -1,18 +1,26 @@
-# @adgzmn/ag-ui
+# @covid-82/ag-ui
 
 Accessible, token-driven React UI components (`Alert`, `Badge`, `Button`, `Card`, `CodeBlock`, `Dialog`, `SkipLink`, `Tabs`, `VisuallyHidden`, `useEscapeKey`, `cn`).
 
 ## Install
 
+Published on GitHub Packages. Configure `.npmrc`:
+
+```ini
+@covid-82:registry=https://npm.pkg.github.com
+```
+
+Then install:
+
 ```bash
-pnpm add @adgzmn/ag-ui
+npm install @covid-82/ag-ui
 ```
 
 ## Usage
 
 ```tsx
-import "@adgzmn/ag-ui/tokens.css";
-import { Button } from "@adgzmn/ag-ui";
+import "@covid-82/ag-ui/tokens.css";
+import { Button } from "@covid-82/ag-ui";
 
 export function App() {
   return <Button variant="accent">Save changes</Button>;

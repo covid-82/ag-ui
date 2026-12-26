@@ -217,7 +217,7 @@ export function ComponentsPage({ id, navigate }: ComponentsPageProps) {
                 </p>
               </div>
               <CopyButton
-                value={`import { ${component.importName} } from "${["alert", "badge", "button", "card", "dialog", "skip-link", "tabs", "visually-hidden"].includes(component.id) ? "@adgzmn/ag-ui" : `@/components/ui/${component.id}`}";`}
+                value={`import { ${component.importName} } from "${["alert", "badge", "button", "card", "dialog", "skip-link", "tabs", "visually-hidden"].includes(component.id) ? "@covid-82/ag-ui" : `@/components/ui/${component.id}`}";`}
                 label="Copy import"
                 className="h-9 shrink-0 rounded-xl px-3"
               />

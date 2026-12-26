@@ -157,7 +157,7 @@ export function AuditPage({ navigate }: AuditPageProps) {
             </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
               <p className="text-xs font-medium text-[var(--muted)]">
-                Packaged (@adgzmn/ag-ui)
+                Packaged (@covid-82/ag-ui)
               </p>
               <p className="mt-2 font-display text-3xl font-extrabold text-[var(--success)]">
                 {packagedCount}

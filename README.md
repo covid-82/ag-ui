@@ -3,7 +3,7 @@
 Accessible React UI components and CSS tokens, built for projects that want predictable styling and working keyboard behavior out of the box.
 
 - Live showcase: https://agui.adgzmn.biz.id
-- npm package: `@adgzmn/ag-ui`
+- npm package: `@covid-82/ag-ui`
 - License: MIT
 
 > Not related to the Agent-User Interaction Protocol (`@ag-ui/core`).
@@ -19,23 +19,26 @@ This repo keeps things small:
 
 ## Install
 
-```bash
-pnpm add @adgzmn/ag-ui
+Published on GitHub Packages. Add the `@covid-82` scope registry to your `.npmrc`, then install:
+
+```ini
+# .npmrc
+@covid-82:registry=https://npm.pkg.github.com
 ```
 
-Or with npm:
-
 ```bash
-npm install @adgzmn/ag-ui
+npm install @covid-82/ag-ui
 ```
+
+You can also download the `.tgz` tarball directly from [GitHub Releases](https://github.com/covid-82/ag-ui/releases).
 
 ## Quick start
 
 Import the token stylesheet once at your app entry, then import the components you need:
 
 ```tsx
-import "@adgzmn/ag-ui/tokens.css";
-import { Alert, Button, Card, CardContent, Dialog, SkipLink, Tabs } from "@adgzmn/ag-ui";
+import "@covid-82/ag-ui/tokens.css";
+import { Alert, Button, Card, CardContent, Dialog, SkipLink, Tabs } from "@covid-82/ag-ui";
 import { useState } from "react";
 
 export function Example() {
@@ -71,7 +74,7 @@ Switch accent themes by setting `data-accent` on `<html>` (`blue`, `violet`, `em
 ## What's in the repo
 
 ```text
-packages/ui   Published npm library (@adgzmn/ag-ui) built with tsup
+packages/ui   Published npm library (@covid-82/ag-ui) built with tsup
 apps/web      Showcase and docs site deployed to Vercel
 ```
 
@@ -99,13 +102,12 @@ npm run build         # Build packages/ui, then apps/web + SEO prerender
 
 ## Releases
 
-Versioning and npm publishing run through [Changesets](https://github.com/changesets/changesets) on GitHub Actions:
+Pushing a version tag (`v*`) triggers `.github/workflows/release.yml`, which runs `typecheck`, `test`, and `build:ui`, publishes `@covid-82/ag-ui` to GitHub Packages, and creates a GitHub Release with the `.tgz` tarball attached.
 
-1. Run `npm run changeset` in your PR and describe the change.
-2. When merged to `main`, the release workflow opens a version PR.
-3. Merging that PR publishes `@adgzmn/ag-ui` to npm with provenance.
-
-Required repository secret: `NPM_TOKEN` (automation token with publish access to `@adgzmn`).
+```bash
+git tag -a v1.0.1 -m "v1.0.1"
+git push origin v1.0.1
+```
 
 ## Deploying the showcase on Vercel
 

@@ -1,25 +1,25 @@
 # AG UI by adgzmn
 
-> Accessible, token-driven React and TypeScript UI components (`@adgzmn/ag-ui`). Note: unrelated to the Agent-User Interaction Protocol (`@ag-ui/core`).
+> Accessible, token-driven React and TypeScript UI components (`@covid-82/ag-ui`). Note: unrelated to the Agent-User Interaction Protocol (`@ag-ui/core`).
 
 - Showcase: https://agui.adgzmn.biz.id/
 - Documentation: https://agui.adgzmn.biz.id/docs
 - Coverage audit: https://agui.adgzmn.biz.id/audit
 - Repository: https://github.com/covid-82/ag-ui
-- npm package: `@adgzmn/ag-ui`
+- npm package: `@covid-82/ag-ui`
 - License: MIT
 
 ## Install
 
 ```bash
-npm install @adgzmn/ag-ui
+npm install @covid-82/ag-ui
 ```
 
 ## Quick usage
 
 ```tsx
-import "@adgzmn/ag-ui/tokens.css";
-import { Alert, Badge, Button, Card, Dialog, SkipLink, Tabs } from "@adgzmn/ag-ui";
+import "@covid-82/ag-ui/tokens.css";
+import { Alert, Badge, Button, Card, Dialog, SkipLink, Tabs } from "@covid-82/ag-ui";
 ```
 
 ## Architecture

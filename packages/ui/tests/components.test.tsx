@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { Alert, Button, Dialog, SkipLink, Tabs } from "../src";
 
-describe("@adgzmn/ag-ui components", () => {
+describe("@covid-82/ag-ui components", () => {
   it("Button defaults to type=button and passes axe", async () => {
     const { container } = render(<Button>Save</Button>);
     expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("type", "button");

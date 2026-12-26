@@ -20,7 +20,7 @@ const coreComponents: ComponentDefinition[] = [
     status: "Stable",
     version: "1.4.0",
     importName: "Button",
-    code: `import { Button } from "@adgzmn/ag-ui";
+    code: `import { Button } from "@covid-82/ag-ui";
 import { ArrowRight } from "lucide-react";
 
 export function Example() {
@@ -167,7 +167,7 @@ export function Example() {
     status: "Stable",
     version: "1.5.1",
     importName: "Card",
-    code: `import { Button, Card, CardContent, CardFooter, CardHeader } from "@adgzmn/ag-ui";
+    code: `import { Button, Card, CardContent, CardFooter, CardHeader } from "@covid-82/ag-ui";
 
 export function Example() {
   return (
@@ -222,7 +222,7 @@ export function Example() {
     status: "Stable",
     version: "1.1.0",
     importName: "Badge",
-    code: `import { Badge } from "@adgzmn/ag-ui";
+    code: `import { Badge } from "@covid-82/ag-ui";
 
 export function Example() {
   return (
@@ -264,7 +264,7 @@ export function Example() {
     status: "Stable",
     version: "1.2.3",
     importName: "Tabs",
-    code: `import { Tabs } from "@adgzmn/ag-ui";
+    code: `import { Tabs } from "@covid-82/ag-ui";
 import { useState } from "react";
 
 export function Example() {
@@ -369,7 +369,7 @@ export function Example() {
     status: "Stable",
     version: "1.0.0",
     importName: "Alert",
-    code: `import { Alert } from "@adgzmn/ag-ui";
+    code: `import { Alert } from "@covid-82/ag-ui";
 
 export function Example() {
   return (
@@ -718,7 +718,7 @@ export function Example() {
     status: "Stable",
     version: "1.2.0",
     importName: "Dialog",
-    code: `import { Button, Dialog } from "@adgzmn/ag-ui";
+    code: `import { Button, Dialog } from "@covid-82/ag-ui";
 import { useState } from "react";
 
 export function Example() {
@@ -934,7 +934,7 @@ export function Example() {
     importName: "Tooltip",
     code: `// Copy-paste pattern
 import { Tooltip } from "@/components/ui/tooltip";
-import { Button } from "@adgzmn/ag-ui";
+import { Button } from "@covid-82/ag-ui";
 
 export function Example() {
   return (

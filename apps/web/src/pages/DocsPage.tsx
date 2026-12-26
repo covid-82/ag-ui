@@ -34,15 +34,18 @@ const docSections = [
   { id: "accessibility", label: "Accessibility", icon: Accessibility },
 ];
 
-const installCode = `npm install @adgzmn/ag-ui`;
+const installCode = `# .npmrc
+@covid-82:registry=https://npm.pkg.github.com
+
+npm install @covid-82/ag-ui`;
 const setupCode = `// main.tsx
-import "@adgzmn/ag-ui/tokens.css";
+import "@covid-82/ag-ui/tokens.css";
 import "./index.css";
 
 // Theme switching uses CSS tokens on <html> — no provider required:
 // document.documentElement.dataset.accent = "blue";
 // document.documentElement.classList.add("dark");`;
-const usageCode = `import { Alert, Button, Card, CardContent } from "@adgzmn/ag-ui";
+const usageCode = `import { Alert, Button, Card, CardContent } from "@covid-82/ag-ui";
 import { ArrowRight } from "lucide-react";
 
 export default function App() {
@@ -221,7 +224,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
               Token-driven React UI documentation
             </h1>
             <p className="mt-5 text-base leading-[1.618] text-[var(--muted)]">
-              Install the 9 core primitives from <code className="font-mono text-sm">@adgzmn/ag-ui</code>, or copy
+              Install the 9 core primitives from <code className="font-mono text-sm">@covid-82/ag-ui</code>, or copy
               any of the 52 UI patterns directly into your project.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -245,7 +248,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 {
                   icon: Rocket,
                   title: "Quick start",
-                  text: "Install @adgzmn/ag-ui and import tokens.css",
+                  text: "Install @covid-82/ag-ui and import tokens.css",
                   target: "installation",
                 },
                 {
@@ -329,7 +332,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 </span>
                 <h3 className="text-sm font-bold">Install package</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                  Install <code className="font-mono">@adgzmn/ag-ui</code> in your React app.
+                  Install <code className="font-mono">@covid-82/ag-ui</code> in your React app.
                 </p>
                 <div className="mt-4">
                   <CodeBlock
@@ -347,7 +350,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
                   Load{" "}
                   <code className="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
-                    @adgzmn/ag-ui/tokens.css
+                    @covid-82/ag-ui/tokens.css
                   </code>{" "}
                   once at your entry point. No React context provider is required.
                 </p>
@@ -402,7 +405,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
               <strong>9 core primitives</strong> ship in{" "}
-              <code className="font-mono text-xs">@adgzmn/ag-ui</code> on npm,
+              <code className="font-mono text-xs">@covid-82/ag-ui</code> on npm,
               while <strong>52 additional patterns</strong> across{" "}
               {categories.length} categories are provided as copy-and-adapt
               source code on the Components page.
@@ -649,7 +652,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 },
                 {
                   label: "Code / 13",
-                  sample: "const ui = '@adgzmn/ag-ui';",
+                  sample: "const ui = '@covid-82/ag-ui';",
                   className: "font-mono text-[13px] text-[var(--accent)]",
                   meta: "JetBrains · 400",
                 },

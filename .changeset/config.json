@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@adgzmn/ag-ui-web"]
+  "ignore": ["@covid-82/ag-ui-web"]
 }

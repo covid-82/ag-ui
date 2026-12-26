@@ -1,5 +1,5 @@
 {
-  "name": "@adgzmn/ag-ui",
+  "name": "@covid-82/ag-ui",
   "version": "1.0.0",
   "description": "Accessible, token-driven React UI components for web and mobile products.",
   "license": "MIT",
@@ -49,6 +49,7 @@
     "LICENSE"
   ],
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
   "scripts": {

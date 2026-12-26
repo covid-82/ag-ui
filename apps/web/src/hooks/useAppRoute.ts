@@ -34,11 +34,11 @@ function updateMeta(route: Route) {
 
   if (route.page === "components") {
     title = `${route.id} — AG UI Components`;
-    description = `Interactive preview, props, and usage example for the ${route.id} component in @adgzmn/ag-ui.`;
+    description = `Interactive preview, props, and usage example for the ${route.id} component in @covid-82/ag-ui.`;
     path = `/components/${route.id}`;
   } else if (route.page === "docs") {
     title = "Documentation — AG UI";
-    description = "Installation, CSS tokens, theming, and accessibility guide for @adgzmn/ag-ui.";
+    description = "Installation, CSS tokens, theming, and accessibility guide for @covid-82/ag-ui.";
     path = "/docs";
   } else if (route.page === "audit") {
     title = "Coverage Audit — AG UI";

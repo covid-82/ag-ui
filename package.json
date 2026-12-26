@@ -9,10 +9,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "npm --workspace=@adgzmn/ag-ui-web run dev",
-    "build": "npm --workspace=@adgzmn/ag-ui run build && npm --workspace=@adgzmn/ag-ui-web run build",
-    "build:ui": "npm --workspace=@adgzmn/ag-ui run build",
-    "build:web": "npm --workspace=@adgzmn/ag-ui-web run build",
+    "dev": "npm --workspace=@covid-82/ag-ui-web run dev",
+    "build": "npm --workspace=@covid-82/ag-ui run build && npm --workspace=@covid-82/ag-ui-web run build",
+    "build:ui": "npm --workspace=@covid-82/ag-ui run build",
+    "build:web": "npm --workspace=@covid-82/ag-ui-web run build",
     "typecheck": "npm --workspaces --if-present run typecheck",
     "test": "npm --workspaces --if-present run test",
     "lint": "biome lint packages/ui/src",

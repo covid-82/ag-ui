@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible bug in @adgzmn/ag-ui or the showcase site
+about: Report a reproducible bug in @covid-82/ag-ui or the showcase site
 labels: bug
 ---
 
