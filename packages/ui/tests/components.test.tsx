@@ -1,5 +1,3 @@
-import "@testing-library/jest-dom/vitest";
-import "vitest-axe/extend-expect";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";

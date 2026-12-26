@@ -22,11 +22,13 @@ export function Dialog({ open, onClose, title, description, children, className 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: Escape key dismissal is handled by useEscapeKey */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-black/40 backdrop-blur-[1px]"
         onClick={onClose}
       />
+      {/* biome-ignore lint/a11y/useSemanticElements: styled modal overlay managed with Escape key */}
       <div
         role="dialog"
         aria-modal="true"

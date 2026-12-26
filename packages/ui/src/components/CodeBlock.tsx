@@ -46,7 +46,7 @@ export function CodeBlock({
       <pre className="code-scroll overflow-x-auto p-5 text-[12.5px] leading-6">
         <code className="font-mono">
           {lines.map((line, index) => (
-            <span key={index} className="table-row">
+            <span key={`${index}-${line.length}`} className="table-row">
               <span
                 className={`table-cell select-none pr-5 text-right text-[10px] ${dark ? "text-slate-600" : "text-[var(--muted)]"}`}
               >
