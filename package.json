@@ -1,0 +1,29 @@
+{
+  "name": "ag-ui-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm --workspace=@adgzmn/ag-ui-web run dev",
+    "build": "npm --workspace=@adgzmn/ag-ui run build && npm --workspace=@adgzmn/ag-ui-web run build",
+    "build:ui": "npm --workspace=@adgzmn/ag-ui run build",
+    "build:web": "npm --workspace=@adgzmn/ag-ui-web run build",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "test": "npm --workspaces --if-present run test",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build:ui && changeset publish"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@changesets/cli": "^2.27.12",
+    "typescript": "^5.9.3"
+  }
+}

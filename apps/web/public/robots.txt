@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agui.adgzmn.biz.id/sitemap.xml
