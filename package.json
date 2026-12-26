@@ -22,7 +22,7 @@
     "release": "npm run build:ui && changeset publish"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
+    "@biomejs/biome": "^2.6.12",
     "@changesets/cli": "^2.27.12",
     "typescript": "^5.9.3"
   }
