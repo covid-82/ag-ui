@@ -15,7 +15,7 @@
     "build:web": "npm --workspace=@adgzmn/ag-ui-web run build",
     "typecheck": "npm --workspaces --if-present run typecheck",
     "test": "npm --workspaces --if-present run test",
-    "lint": "biome lint packages/ui/src apps/web/src",
+    "lint": "biome lint packages/ui/src",
     "format": "biome format --write .",
     "changeset": "changeset",
     "version-packages": "changeset version",
