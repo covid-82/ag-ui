@@ -197,7 +197,7 @@ export function NumberInputPreview({ detailed }: { detailed?: boolean }) {
           <button type="button"
             onClick={() => setValue((current) => Math.max(1, current - 1))}
             className="flex h-full w-11 items-center justify-center text-[var(--muted)] hover:text-[var(--ink)]"
-            aria-label="Kurangi jumlah"
+            aria-label="Decrease quantity"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -216,7 +216,7 @@ export function NumberInputPreview({ detailed }: { detailed?: boolean }) {
           <button type="button"
             onClick={() => setValue((current) => Math.min(10, current + 1))}
             className="flex h-full w-11 items-center justify-center text-[var(--muted)] hover:text-[var(--ink)]"
-            aria-label="Tambah jumlah"
+            aria-label="Increase quantity"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -334,7 +334,7 @@ export function FileUploadPreview({ detailed }: { detailed?: boolean }) {
                 onClick={() =>
                   setFiles((current) => current.filter((item) => item !== file))
                 }
-                aria-label={`Hapus ${file}`}
+                aria-label={`Remove ${file}`}
               >
                 <X className="h-3.5 w-3.5 text-[var(--muted)]" />
               </button>

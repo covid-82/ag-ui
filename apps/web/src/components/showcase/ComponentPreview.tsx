@@ -153,7 +153,7 @@ function TextFieldPreview({ detailed }: { detailed?: boolean }) {
             />
             <button type="button"
               onClick={() => setShowPassword((value) => !value)}
-              aria-label="Tampilkan password"
+              aria-label="Show password"
               className="text-[var(--muted)] hover:text-[var(--ink)]"
             >
               {showPassword ? (
@@ -509,7 +509,7 @@ function MobileNavPreview({ detailed }: { detailed?: boolean }) {
               <Layers className="h-3.5 w-3.5 text-[var(--accent)]" />
               {detailed && (
                 <p className="mt-5 text-[9px] font-semibold">
-                  Daily inspiration
+                  Saved views
                 </p>
               )}
             </div>
@@ -835,7 +835,7 @@ function SliderPreview({ detailed }: { detailed?: boolean }) {
           <button type="button"
             onClick={() => setValue((current) => Math.max(0, current - 10))}
             className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--surface-subtle)]"
-            aria-label="Kurangi volume"
+            aria-label="Decrease volume"
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
@@ -848,7 +848,7 @@ function SliderPreview({ detailed }: { detailed?: boolean }) {
           <button type="button"
             onClick={() => setValue((current) => Math.min(100, current + 10))}
             className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--surface-subtle)]"
-            aria-label="Tambah volume"
+            aria-label="Increase volume"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -1088,7 +1088,7 @@ function DialogPreview({ detailed }: { detailed?: boolean }) {
               <button type="button"
                 onClick={() => setOpen(false)}
                 className="rounded-md p-1 text-[var(--muted)] hover:bg-[var(--surface-subtle)]"
-                aria-label="Tutup dialog"
+                aria-label="Close dialog"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1418,7 +1418,7 @@ export function HeroComposition() {
             <div>
               <p className="text-[11px] text-[var(--muted)]">Monday, 24 June</p>
               <h3 className="mt-1 font-display text-xl font-bold tracking-tight">
-                Good morning, Raka.
+                Release 1.0 status
               </h3>
             </div>
             <div className="flex -space-x-2">
@@ -1440,8 +1440,8 @@ export function HeroComposition() {
                 value: String(componentCatalog.length),
                 icon: CreditCard,
               },
-              { label: "Tokens", value: "126", icon: Layers },
-              { label: "Contributors", value: "12", icon: User },
+              { label: "Primitives", value: "9", icon: Layers },
+              { label: "Categories", value: "9", icon: User },
             ].map((stat) => {
               const Icon = stat.icon;
               return (
@@ -1484,17 +1484,17 @@ export function HeroComposition() {
                 />
               </button>
             </div>
-            <p className="mt-4 text-xs font-bold">Smart notifications</p>
+            <p className="mt-4 text-xs font-bold">Focus notifications</p>
             <p className="mt-1 text-[9px] leading-relaxed text-[var(--muted)]">
-              Only the updates that matter.
+              Mute non-urgent alerts.
             </p>
           </div>
           <div className="flex flex-col justify-between rounded-2xl bg-[var(--ink)] p-4 text-[var(--surface)]">
             <Heart className="h-4 w-4" />
             <div>
-              <p className="text-[10px] font-semibold">Made with care</p>
+              <p className="text-[10px] font-semibold">Keyboard ready</p>
               <p className="mt-1 text-[8px] opacity-60">
-                Accessible by default
+                Focus-visible &amp; Escape
               </p>
             </div>
           </div>
@@ -1518,7 +1518,7 @@ export function HeroComposition() {
       </div>
       <div className="absolute -left-5 bottom-20 hidden -rotate-3 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-raised)] px-3 py-2 shadow-lg sm:flex">
         <Download className="h-3.5 w-3.5 text-[var(--accent)]" />
-        <span className="text-[10px] font-semibold">12.4 KB gzip</span>
+        <span className="text-[10px] font-semibold">CSS token driven</span>
       </div>
     </div>
   );

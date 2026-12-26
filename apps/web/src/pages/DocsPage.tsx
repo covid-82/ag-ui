@@ -34,26 +34,28 @@ const docSections = [
   { id: "accessibility", label: "Accessibility", icon: Accessibility },
 ];
 
-const installCode = `npm install @ag-ui/react lucide-react`;
-const setupCode = `import { AGUIProvider } from "@ag-ui/react";
-import "@ag-ui/react/styles.css";
+const installCode = `npm install @adgzmn/ag-ui`;
+const setupCode = `// main.tsx
+import "@adgzmn/ag-ui/tokens.css";
+import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
-  <AGUIProvider theme="light">
-    <App />
-  </AGUIProvider>
-);`;
-const usageCode = `import { Button, Card } from "@ag-ui/react";
+// Theme switching uses CSS tokens on <html> — no provider required:
+// document.documentElement.dataset.accent = "blue";
+// document.documentElement.classList.add("dark");`;
+const usageCode = `import { Alert, Button, Card, CardContent } from "@adgzmn/ag-ui";
 import { ArrowRight } from "lucide-react";
 
 export default function App() {
   return (
     <Card className="max-w-sm">
-      <h2>Ready to build?</h2>
-      <p>Start with a solid foundation.</p>
-      <Button>
-        Get started <ArrowRight size={16} />
-      </Button>
+      <CardContent className="space-y-4">
+        <Alert tone="info" title="Tokens loaded">
+          Colors adapt automatically in light and dark mode.
+        </Alert>
+        <Button variant="accent" trailingIcon={<ArrowRight size={16} />}>
+          Continue
+        </Button>
+      </CardContent>
     </Card>
   );
 }`;
@@ -101,7 +103,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
           <span className="text-xs font-bold">Documentation</span>
         </div>
         <p className="mt-2 text-[10px] leading-relaxed text-[var(--muted)]">
-          Panduan lengkap membangun dengan AG UI.
+          Complete guide to building with AG UI.
         </p>
       </div>
       <nav className="flex-1 overflow-y-auto p-4">
@@ -216,25 +218,25 @@ export function DocsPage({ navigate }: DocsPageProps) {
               <span>Getting started</span>
             </div>
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.04em] sm:text-5xl">
-              Build once. Use everywhere.
+              Token-driven React UI documentation
             </h1>
             <p className="mt-5 text-base leading-[1.618] text-[var(--muted)]">
-              AG UI is a modular, token-driven component library for web and
-              mobile products. Copy what you need and adapt tokens to your brand.
+              Install the 9 core primitives from <code className="font-mono text-sm">@adgzmn/ag-ui</code>, or copy
+              any of the 52 UI patterns directly into your project.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button
                 onClick={() => scrollTo("installation")}
                 trailingIcon={<ArrowRight className="h-4 w-4" />}
               >
-                Mulai instalasi
+                Get started
               </Button>
               <Button
                 variant="outline"
                 onClick={() => navigate("/components/button")}
                 icon={<Blocks className="h-4 w-4" />}
               >
-                Lihat komponen
+                Browse components
               </Button>
             </div>
 
@@ -243,19 +245,19 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 {
                   icon: Rocket,
                   title: "Quick start",
-                  text: "Mulai dalam 5 menit",
+                  text: "Install @adgzmn/ag-ui and import tokens.css",
                   target: "installation",
                 },
                 {
                   icon: Palette,
                   title: "Design tokens",
-                  text: "Fondasi visual sistem",
+                  text: "CSS custom properties with dark mode pairs",
                   target: "tokens",
                 },
                 {
                   icon: ShieldCheck,
                   title: "Accessible",
-                  text: "A11y sejak awal",
+                  text: "Keyboard, ARIA, and WCAG AA contrast",
                   target: "accessibility",
                 },
               ].map((item) => {
@@ -284,16 +286,15 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 </span>
                 <div>
                   <h2 className="font-display text-base font-bold">
-                    Prinsip di balik AG UI
+                    Design decisions
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                    AG UI dibangun di atas tiga prinsip:{" "}
-                    <strong className="text-[var(--ink)]">composable</strong>{" "}
-                    untuk fleksibilitas,{" "}
-                    <strong className="text-[var(--ink)]">consistent</strong>{" "}
-                    untuk pengalaman yang familiar, dan{" "}
-                    <strong className="text-[var(--ink)]">inclusive</strong>{" "}
-                    agar dapat digunakan semua orang.
+                    <strong className="text-[var(--ink)]">No runtime provider</strong>{" "}
+                    — theming runs on CSS custom properties.{" "}
+                    <strong className="text-[var(--ink)]">Native HTML first</strong>{" "}
+                    — ARIA is added only where needed.{" "}
+                    <strong className="text-[var(--ink)]">Tailwind v4 friendly</strong>{" "}
+                    — zero lock-in to a single framework.
                   </p>
                 </div>
               </div>
@@ -312,13 +313,13 @@ export function DocsPage({ navigate }: DocsPageProps) {
                   Getting started
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">
-                  Instalasi
+                  Installation
                 </h2>
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              AG UI bekerja dengan React 18+ dan TypeScript. Ikuti tiga langkah
-              berikut untuk mulai menggunakan komponen dalam proyekmu.
+              Works with React 18+ and TypeScript. Follow three steps to add AG
+              UI primitives to your project.
             </p>
 
             <div className="mt-8 space-y-8">
@@ -328,7 +329,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 </span>
                 <h3 className="text-sm font-bold">Install package</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                  Tambahkan AG UI dan dependensi ikon ke proyek React kamu.
+                  Install <code className="font-mono">@adgzmn/ag-ui</code> in your React app.
                 </p>
                 <div className="mt-4">
                   <CodeBlock
@@ -342,13 +343,13 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 <span className="absolute -left-3 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] font-mono text-[10px] font-bold">
                   2
                 </span>
-                <h3 className="text-sm font-bold">Tambahkan provider</h3>
+                <h3 className="text-sm font-bold">Import tokens</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                  Import global styles dan bungkus aplikasi dengan{" "}
+                  Load{" "}
                   <code className="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
-                    AGUIProvider
-                  </code>
-                  .
+                    @adgzmn/ag-ui/tokens.css
+                  </code>{" "}
+                  once at your entry point. No React context provider is required.
                 </p>
                 <div className="mt-4">
                   <CodeBlock code={setupCode} filename="main.tsx" />
@@ -358,10 +359,10 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 <span className="absolute -left-3 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] font-mono text-[10px] font-bold">
                   3
                 </span>
-                <h3 className="text-sm font-bold">Gunakan komponen pertama</h3>
+                <h3 className="text-sm font-bold">Use your first component</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                  Import komponen, lalu susun sesuai kebutuhan. Semua komponen
-                  mendukung TypeScript secara default.
+                  Import the components you need with full TypeScript types out
+                  of the box.
                 </p>
                 <div className="mt-4">
                   <CodeBlock code={usageCode} filename="App.tsx" />
@@ -373,11 +374,11 @@ export function DocsPage({ navigate }: DocsPageProps) {
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <div>
                 <p className="text-xs font-bold text-emerald-900 dark:text-emerald-300">
-                  Siap digunakan
+                  Ready to use
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-emerald-700 dark:text-emerald-500">
-                  Tidak perlu konfigurasi tambahan. Tree-shaking memastikan
-                  hanya komponen yang dipakai masuk ke bundle.
+                  No extra runtime configuration. Bundlers tree-shake unused
+                  exports automatically.
                 </p>
               </div>
             </div>
@@ -400,10 +401,11 @@ export function DocsPage({ navigate }: DocsPageProps) {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              AG UI menyediakan{" "}
-              <strong>{components.length} komponen inti</strong> dalam{" "}
-              {categories.length} kategori untuk kebutuhan lintas aplikasi.
-              Pilih komponen di bawah untuk membuka preview dan dokumentasinya.
+              <strong>9 core primitives</strong> ship in{" "}
+              <code className="font-mono text-xs">@adgzmn/ag-ui</code> on npm,
+              while <strong>52 additional patterns</strong> across{" "}
+              {categories.length} categories are provided as copy-and-adapt
+              source code on the Components page.
             </p>
 
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -448,11 +450,10 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 <div>
                   <h3 className="text-xs font-bold">Domain-specific modules</h3>
                   <p className="mt-2 text-[11px] leading-relaxed text-[var(--muted)]">
-                    Tidak semua aplikasi membutuhkan semua modul. Fitur seperti
-                    maps, chat, video/audio player, rich text editor, code
-                    editor, kanban, whiteboard, QR scanner, dan payment terminal
-                    dipisahkan sebagai modul domain karena membutuhkan
-                    dependensi, API, atau integrasi khusus.
+                    Not every app needs every complex widget. Maps, chat, media
+                    players, rich text editors, code editors, kanban boards,
+                    whiteboards, and QR scanners stay out of core because they
+                    require dedicated dependencies or external APIs.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {[
@@ -495,9 +496,9 @@ export function DocsPage({ navigate }: DocsPageProps) {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              Design tokens adalah sumber kebenaran untuk keputusan visual.
-              Gunakan token, bukan nilai hard-coded, agar tema dan platform
-              tetap konsisten.
+              Design tokens are the single source of truth for visual styling.
+              Reference tokens instead of hardcoded hex values so light, dark,
+              and accent themes stay consistent.
             </p>
 
             <div className="mt-7 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
@@ -622,9 +623,8 @@ export function DocsPage({ navigate }: DocsPageProps) {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              Plus Jakarta Sans digunakan untuk display dan DM Sans untuk teks
-              antarmuka. Keduanya memiliki keterbacaan tinggi di berbagai
-              ukuran.
+              Plus Jakarta Sans handles display headings, DM Sans drives UI body
+              copy, and JetBrains Mono is used for code snippets.
             </p>
             <div className="mt-7 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
               {[
@@ -649,7 +649,7 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 },
                 {
                   label: "Code / 13",
-                  sample: "const agui = buildWithPurpose();",
+                  sample: "const ui = '@adgzmn/ag-ui';",
                   className: "font-mono text-[13px] text-[var(--accent)]",
                   meta: "JetBrains · 400",
                 },
@@ -689,31 +689,30 @@ export function DocsPage({ navigate }: DocsPageProps) {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              Aksesibilitas bukan fitur tambahan. Setiap komponen dirancang
-              untuk bekerja dengan keyboard, screen reader, dan kebutuhan
-              pengguna yang beragam.
+              Accessibility is built into every primitive, covering keyboard
+              navigation, focus visibility, screen readers, and color contrast.
             </p>
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {[
                 {
                   icon: Check,
                   title: "Keyboard navigation",
-                  text: "Focus order logis, visible focus ring, dan shortcut yang terdokumentasi.",
+                  text: "Logical tab order, visible focus rings, and Escape handling on overlays.",
                 },
                 {
                   icon: ShieldCheck,
                   title: "Color contrast",
-                  text: "Rasio kontras minimum 4.5:1 untuk teks dan 3:1 untuk elemen UI.",
+                  text: "Minimum 4.5:1 contrast for text and paired foreground tokens in dark mode.",
                 },
                 {
                   icon: FileCode2,
                   title: "Semantic markup",
-                  text: "Elemen HTML native diprioritaskan sebelum menambahkan ARIA.",
+                  text: "Native HTML elements are preferred before adding ARIA attributes.",
                 },
                 {
                   icon: Accessibility,
                   title: "Reduced motion",
-                  text: "Animasi menghormati preferensi reduced motion pengguna.",
+                  text: "Transitions respect prefers-reduced-motion user preferences.",
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -736,16 +735,16 @@ export function DocsPage({ navigate }: DocsPageProps) {
                 ACCESSIBILITY CHECKLIST
               </p>
               <h3 className="mt-3 font-display text-lg font-bold">
-                Sebelum shipping ke production
+                Before shipping to production
               </h3>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {[
-                  "Navigasi menggunakan keyboard",
-                  "Kontras warna telah diuji",
-                  "Form memiliki label jelas",
-                  "Error dapat diidentifikasi",
-                  "Fokus terlihat dengan jelas",
-                  "Reduced motion dihormati",
+                  "Full keyboard navigation tested",
+                  "Light and dark contrast verified",
+                  "All form inputs have labels",
+                  "Validation errors are announced",
+                  "Focus rings remain visible",
+                  "Reduced motion respected",
                 ].map((item) => (
                   <div
                     key={item}
@@ -763,14 +762,14 @@ export function DocsPage({ navigate }: DocsPageProps) {
 
           <div className="mt-12 flex flex-col gap-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold">Apakah halaman ini membantu?</p>
+              <p className="text-xs font-bold">Was this page helpful?</p>
               <p className="mt-1 text-[10px] text-[var(--muted)]">
-                Masukanmu membantu kami berkembang.
+                Your feedback helps improve these docs.
               </p>
             </div>
             {feedback ? (
               <p className="flex items-center gap-2 text-xs font-semibold text-[var(--success)]">
-                <Check className="h-4 w-4" /> Terima kasih atas masukannya!
+                <Check className="h-4 w-4" /> Thanks for the feedback!
               </p>
             ) : (
               <div className="flex gap-2">
@@ -778,13 +777,13 @@ export function DocsPage({ navigate }: DocsPageProps) {
                   onClick={() => setFeedback("yes")}
                   className="flex h-8 items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 text-[11px] font-semibold hover:bg-[var(--surface-subtle)]"
                 >
-                  <ThumbsUp className="h-3.5 w-3.5" /> Ya
+                  <ThumbsUp className="h-3.5 w-3.5" /> Yes
                 </button>
                 <button type="button"
                   onClick={() => setFeedback("no")}
                   className="flex h-8 items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 text-[11px] font-semibold hover:bg-[var(--surface-subtle)]"
                 >
-                  <ThumbsDown className="h-3.5 w-3.5" /> Tidak
+                  <ThumbsDown className="h-3.5 w-3.5" /> No
                 </button>
               </div>
             )}
@@ -814,12 +813,12 @@ export function DocsPage({ navigate }: DocsPageProps) {
         </nav>
         <div className="mt-8 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
           <Code2 className="h-4 w-4 text-[var(--accent)]" />
-          <p className="mt-3 text-[10px] font-bold">Punya pertanyaan?</p>
+          <p className="mt-3 text-[10px] font-bold">Have a question?</p>
           <p className="mt-1.5 text-[9px] leading-relaxed text-[var(--muted)]">
-            Lihat contoh implementasi atau kontribusi di GitHub.
+            Inspect examples or contribute on GitHub.
           </p>
           <a
-            href="https://github.com"
+            href="https://github.com/covid-82/ag-ui"
             target="_blank"
             rel="noreferrer"
             className="mt-3 flex items-center gap-1 text-[9px] font-bold text-[var(--accent)]"

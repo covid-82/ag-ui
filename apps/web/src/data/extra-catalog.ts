@@ -16,8 +16,8 @@ type ExtraDefinition = Omit<
   props: PropTuple[];
 };
 
-const snippet = (imports: string, body: string) =>
-  `import { ${imports} } from "@ag-ui/react";\n\nexport function Example() {\n  return (\n${body}\n  );\n}`;
+const snippet = (imports: string, file: string, body: string) =>
+  `// Copy-paste pattern\nimport { ${imports} } from "@/components/ui/${file}";\n\nexport function Example() {\n  return (\n${body}\n  );\n}`;
 
 const props = (items: PropTuple[]): PropDefinition[] =>
   items.map(([name, type, defaultValue, description]) => ({
@@ -40,22 +40,23 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Icon button",
     category: "Actions",
     description:
-      "Tombol ringkas berbasis ikon dengan accessible label untuk aksi yang sudah familiar.",
+      "Compact icon-only button with a required accessible label for familiar actions.",
     importName: "IconButton",
     code: snippet(
       "IconButton",
+      "icon-button",
       `    <IconButton icon="plus" label="Add item" variant="outline" />`,
     ),
     props: [
-      ["icon", "ReactNode", "—", "Ikon yang merepresentasikan aksi."],
-      ["label", "string", "—", "Nama aksesibel untuk screen reader."],
+      ["icon", "ReactNode", "—", "Icon representing the action."],
+      ["label", "string", "—", "Accessible label for screen readers."],
       [
         "variant",
         '"primary" | "outline" | "ghost"',
         '"ghost"',
-        "Gaya visual tombol.",
+        "Visual button style.",
       ],
-      ["size", '"sm" | "md" | "lg"', '"md"', "Ukuran area sentuh tombol."],
+      ["size", '"sm" | "md" | "lg"', '"md"', "Touch target size."],
     ],
     keywords: ["icon", "button", "action", "toolbar", "compact"],
   }),
@@ -64,27 +65,28 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Link",
     category: "Actions",
     description:
-      "Navigasi teks yang konsisten untuk tautan internal, eksternal, dan inline content.",
+      "Consistent text navigation for internal, external, and inline links.",
     importName: "Link",
     code: snippet(
       "Link",
+      "link",
       `    <Link href="/docs" variant="inline">Read the documentation</Link>`,
     ),
     props: [
-      ["href", "string", "—", "Tujuan navigasi tautan."],
+      ["href", "string", "—", "Destination URL."],
       [
         "variant",
         '"inline" | "standalone" | "subtle"',
         '"inline"',
-        "Gaya dan penekanan tautan.",
+        "Visual style and emphasis.",
       ],
       [
         "external",
         "boolean",
         "false",
-        "Membuka tautan di tab baru dengan aman.",
+        "Opens the link safely in a new tab.",
       ],
-      ["asChild", "boolean", "false", "Meneruskan perilaku ke router link."],
+      ["asChild", "boolean", "false", "Forwards link props to a router link."],
     ],
     keywords: ["link", "anchor", "navigation", "external", "inline"],
   }),
@@ -93,25 +95,26 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Toggle group",
     category: "Actions",
     description:
-      "Kelompok toggle untuk memilih satu atau beberapa opsi yang saling berkaitan.",
+      "Grouped toggle buttons for selecting one or multiple related options.",
     importName: "ToggleGroup",
     code: snippet(
       "ToggleGroup",
+      "toggle-group",
       `    <ToggleGroup type="multiple" defaultValue={["bold"]}>
       <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
       <ToggleGroup.Item value="italic">Italic</ToggleGroup.Item>
     </ToggleGroup>`,
     ),
     props: [
-      ["type", '"single" | "multiple"', '"single"', "Mode pemilihan toggle."],
-      ["value", "string[]", "[]", "Item aktif untuk mode terkontrol."],
+      ["type", '"single" | "multiple"', '"single"', "Selection mode."],
+      ["value", "string[]", "[]", "Controlled active items."],
       [
         "onValueChange",
         "(value: string[]) => void",
         "—",
-        "Callback saat pilihan berubah.",
+        "Callback fired when selection changes.",
       ],
-      ["disabled", "boolean", "false", "Menonaktifkan seluruh grup."],
+      ["disabled", "boolean", "false", "Disables the entire group."],
     ],
     keywords: ["toggle", "toolbar", "formatting", "selection", "group"],
   }),
@@ -120,10 +123,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Textarea",
     category: "Forms",
     description:
-      "Input multi-baris untuk pesan, deskripsi, dan konten panjang dengan counter opsional.",
+      "Multi-line text input for messages, descriptions, and long-form content.",
     importName: "Textarea",
     code: snippet(
       "Textarea",
+      "textarea",
       `    <Textarea
       label="Bio"
       placeholder="Tell us about yourself"
@@ -132,10 +136,10 @@ export const extraComponents: ComponentDefinition[] = [
     />`,
     ),
     props: [
-      ["label", "string", "—", "Label yang terasosiasi dengan textarea."],
-      ["maxLength", "number", "—", "Batas maksimum karakter."],
-      ["showCount", "boolean", "false", "Menampilkan penghitung karakter."],
-      ["autoResize", "boolean", "false", "Menyesuaikan tinggi dengan konten."],
+      ["label", "string", "—", "Label associated with the textarea."],
+      ["maxLength", "number", "—", "Maximum character count."],
+      ["showCount", "boolean", "false", "Displays a character counter."],
+      ["autoResize", "boolean", "false", "Expands height to fit content."],
     ],
     keywords: ["textarea", "multiline", "message", "description", "form"],
   }),
@@ -144,10 +148,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Combobox",
     category: "Forms",
     description:
-      "Input pencarian dengan daftar opsi untuk memilih data dari kumpulan besar.",
+      "Searchable input with a filtered dropdown list for large option sets.",
     importName: "Combobox",
     code: snippet(
       "Combobox",
+      "combobox",
       `    <Combobox
       label="Assignee"
       options={users}
@@ -155,19 +160,19 @@ export const extraComponents: ComponentDefinition[] = [
     />`,
     ),
     props: [
-      ["options", "ComboboxOption[]", "[]", "Daftar opsi yang dapat dicari."],
-      ["value", "string", "—", "Nilai terpilih saat ini."],
+      ["options", "ComboboxOption[]", "[]", "Searchable list of options."],
+      ["value", "string", "—", "Current selected value."],
       [
         "onValueChange",
         "(value: string) => void",
         "—",
-        "Callback saat opsi dipilih.",
+        "Callback fired when an option is selected.",
       ],
       [
         "emptyMessage",
         "string",
         '"No results"',
-        "Pesan ketika pencarian kosong.",
+        "Message shown when no options match.",
       ],
     ],
     keywords: ["combobox", "autocomplete", "search", "select", "filter"],
@@ -177,10 +182,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Multi-select",
     category: "Forms",
     description:
-      "Pemilihan beberapa nilai sekaligus dengan chip, pencarian, dan clear action.",
+      "Select multiple values with removable chips, search, and clear actions.",
     importName: "MultiSelect",
     code: snippet(
       "MultiSelect",
+      "multi-select",
       `    <MultiSelect
       label="Skills"
       options={skills}
@@ -188,14 +194,14 @@ export const extraComponents: ComponentDefinition[] = [
     />`,
     ),
     props: [
-      ["options", "MultiSelectOption[]", "[]", "Daftar opsi yang tersedia."],
-      ["value", "string[]", "[]", "Nilai terpilih untuk mode terkontrol."],
-      ["max", "number", "—", "Batas maksimum pilihan."],
+      ["options", "MultiSelectOption[]", "[]", "Available options list."],
+      ["value", "string[]", "[]", "Controlled selected values."],
+      ["max", "number", "—", "Maximum number of selections."],
       [
         "onValueChange",
         "(value: string[]) => void",
         "—",
-        "Callback saat pilihan berubah.",
+        "Callback fired when selections change.",
       ],
     ],
     keywords: ["multi select", "tags", "chips", "filter", "form"],
@@ -205,21 +211,22 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Number input",
     category: "Forms",
     description:
-      "Input numerik dengan stepper, batas nilai, format, dan keyboard interaction.",
+      "Numeric input with stepper buttons, min/max bounds, and keyboard support.",
     importName: "NumberInput",
     code: snippet(
       "NumberInput",
+      "number-input",
       `    <NumberInput label="Quantity" defaultValue={2} min={1} max={10} />`,
     ),
     props: [
-      ["value", "number", "—", "Nilai numerik saat ini."],
-      ["min / max", "number", "—", "Batas minimum dan maksimum."],
-      ["step", "number", "1", "Jarak perubahan setiap stepper."],
+      ["value", "number", "—", "Current numeric value."],
+      ["min / max", "number", "—", "Minimum and maximum bounds."],
+      ["step", "number", "1", "Increment per stepper click."],
       [
         "onValueChange",
         "(value: number) => void",
         "—",
-        "Callback saat nilai berubah.",
+        "Callback fired when value changes.",
       ],
     ],
     keywords: ["number", "quantity", "stepper", "counter", "input"],
@@ -229,22 +236,23 @@ export const extraComponents: ComponentDefinition[] = [
     name: "OTP input",
     category: "Forms",
     description:
-      "Input kode verifikasi per karakter dengan auto-advance dan paste support.",
+      "Per-character verification code input with auto-advance and paste support.",
     importName: "OtpInput",
     code: snippet(
       "OtpInput",
+      "otp-input",
       `    <OtpInput length={6} onComplete={(code) => verify(code)} />`,
     ),
     props: [
-      ["length", "number", "6", "Jumlah digit kode verifikasi."],
-      ["value", "string", '""', "Nilai kode saat ini."],
+      ["length", "number", "6", "Number of code digits."],
+      ["value", "string", '""', "Current code value."],
       [
         "onComplete",
         "(value: string) => void",
         "—",
-        "Callback saat semua digit terisi.",
+        "Callback fired when all digits are entered.",
       ],
-      ["mask", "boolean", "false", "Menyembunyikan karakter kode."],
+      ["mask", "boolean", "false", "Masks entered code characters."],
     ],
     keywords: ["otp", "pin", "verification", "code", "authentication"],
   }),
@@ -253,10 +261,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "File upload",
     category: "Forms",
     description:
-      "Pemilihan berkas melalui klik atau drag-and-drop dengan validasi dan daftar file.",
+      "Click or drag-and-drop file selection with validation and file list preview.",
     importName: "FileUpload",
     code: snippet(
       "FileUpload",
+      "file-upload",
       `    <FileUpload
       label="Attachment"
       accept="image/*,.pdf"
@@ -265,14 +274,14 @@ export const extraComponents: ComponentDefinition[] = [
     />`,
     ),
     props: [
-      ["accept", "string", "—", "Tipe file yang diperbolehkan."],
-      ["multiple", "boolean", "false", "Mengizinkan banyak file."],
-      ["maxSize", "number", "—", "Ukuran maksimum per file dalam bytes."],
+      ["accept", "string", "—", "Allowed MIME types or file extensions."],
+      ["multiple", "boolean", "false", "Allows selecting multiple files."],
+      ["maxSize", "number", "—", "Maximum file size in bytes."],
       [
         "onFilesChange",
         "(files: File[]) => void",
         "—",
-        "Callback saat daftar file berubah.",
+        "Callback fired when the file list changes.",
       ],
     ],
     keywords: ["upload", "file", "dropzone", "attachment", "drag drop"],
@@ -282,11 +291,12 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Date picker",
     category: "Forms",
     description:
-      "Pemilihan tanggal melalui input dan kalender dengan format yang dapat disesuaikan.",
+      "Date selection via input and calendar popover with customizable formatting.",
     status: "Beta",
     importName: "DatePicker",
     code: snippet(
       "DatePicker",
+      "date-picker",
       `    <DatePicker
       label="Start date"
       value={date}
@@ -294,15 +304,15 @@ export const extraComponents: ComponentDefinition[] = [
     />`,
     ),
     props: [
-      ["value", "Date", "—", "Tanggal yang dipilih."],
+      ["value", "Date", "—", "Selected date."],
       [
         "onValueChange",
         "(date: Date) => void",
         "—",
-        "Callback saat tanggal berubah.",
+        "Callback fired when the date changes.",
       ],
-      ["min / max", "Date", "—", "Batas tanggal yang dapat dipilih."],
-      ["format", "string", '"DD MMM YYYY"', "Format tampilan tanggal."],
+      ["min / max", "Date", "—", "Selectable date bounds."],
+      ["format", "string", '"DD MMM YYYY"', "Displayed date format."],
     ],
     keywords: ["date", "calendar", "picker", "schedule", "form"],
   }),
@@ -311,21 +321,22 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Time picker",
     category: "Forms",
     description:
-      "Pemilihan waktu dengan interval yang konsisten dan dukungan format 12/24 jam.",
+      "Time selection with configurable intervals and 12/24-hour clock format.",
     importName: "TimePicker",
     code: snippet(
       "TimePicker",
+      "time-picker",
       `    <TimePicker label="Meeting time" defaultValue="09:30" step={15} />`,
     ),
     props: [
-      ["value", "string", "—", "Waktu dalam format HH:mm."],
-      ["step", "number", "15", "Interval menit pada daftar pilihan."],
-      ["hourCycle", "12 | 24", "24", "Format tampilan waktu."],
+      ["value", "string", "—", "Time value in HH:mm format."],
+      ["step", "number", "15", "Minute interval between options."],
+      ["hourCycle", "12 | 24", "24", "Clock display format."],
       [
         "onValueChange",
         "(value: string) => void",
         "—",
-        "Callback saat waktu berubah.",
+        "Callback fired when time changes.",
       ],
     ],
     keywords: ["time", "clock", "schedule", "picker", "appointment"],
@@ -335,13 +346,14 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Form",
     category: "Forms",
     description:
-      "Struktur form dan validasi yang menghubungkan label, kontrol, helper, dan error message.",
+      "Form layout and validation wrapper linking labels, controls, hints, and errors.",
     importName: "Form, FormField",
     code: snippet(
       "Form, FormField",
+      "form",
       `    <Form onSubmit={handleSubmit}>
       <FormField name="email" label="Email" required>
-        <Input type="email" />
+        <input type="email" />
       </FormField>
     </Form>`,
     ),
@@ -350,15 +362,15 @@ export const extraComponents: ComponentDefinition[] = [
         "onSubmit",
         "(values: T) => void",
         "—",
-        "Callback saat form valid dikirim.",
+        "Callback fired when a valid form submits.",
       ],
-      ["schema", "Schema", "—", "Skema validasi opsional."],
-      ["defaultValues", "T", "—", "Nilai awal seluruh field."],
+      ["schema", "Schema", "—", "Optional validation schema."],
+      ["defaultValues", "T", "—", "Initial field values."],
       [
         "layout",
         '"vertical" | "horizontal"',
         '"vertical"',
-        "Arah label dan kontrol.",
+        "Label and control orientation.",
       ],
     ],
     keywords: ["form", "validation", "field", "submit", "schema"],
@@ -368,10 +380,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Breadcrumb",
     category: "Navigation",
     description:
-      "Jejak lokasi halaman untuk membantu pengguna memahami dan menavigasi hierarki.",
+      "Location trail helping users understand and navigate page hierarchy.",
     importName: "Breadcrumb",
     code: snippet(
       "Breadcrumb",
+      "breadcrumb",
       `    <Breadcrumb>
       <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
       <Breadcrumb.Item href="/projects">Projects</Breadcrumb.Item>
@@ -379,10 +392,10 @@ export const extraComponents: ComponentDefinition[] = [
     </Breadcrumb>`,
     ),
     props: [
-      ["separator", "ReactNode", "Chevron", "Pemisah antar level navigasi."],
-      ["maxItems", "number", "—", "Batas item sebelum dipadatkan."],
-      ["itemsBeforeCollapse", "number", "1", "Item awal yang tetap terlihat."],
-      ["itemsAfterCollapse", "number", "1", "Item akhir yang tetap terlihat."],
+      ["separator", "ReactNode", "Chevron", "Separator between items."],
+      ["maxItems", "number", "—", "Maximum items before collapsing."],
+      ["itemsBeforeCollapse", "number", "1", "Leading items kept visible."],
+      ["itemsAfterCollapse", "number", "1", "Trailing items kept visible."],
     ],
     keywords: ["breadcrumb", "hierarchy", "navigation", "path", "trail"],
   }),
@@ -391,10 +404,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Sidebar",
     category: "Navigation",
     description:
-      "Navigasi vertikal untuk aplikasi dengan grup menu, active state, dan mode collapsible.",
+      "Vertical app navigation with grouped links, active states, and collapse mode.",
     importName: "Sidebar",
     code: snippet(
       "Sidebar",
+      "sidebar",
       `    <Sidebar collapsible="icon">
       <Sidebar.Header>AG UI</Sidebar.Header>
       <Sidebar.Item icon={<Home />} active>Dashboard</Sidebar.Item>
@@ -406,11 +420,11 @@ export const extraComponents: ComponentDefinition[] = [
         "collapsible",
         '"icon" | "offcanvas" | "none"',
         '"none"',
-        "Perilaku sidebar saat diperkecil.",
+        "Collapse behavior.",
       ],
-      ["defaultCollapsed", "boolean", "false", "Status awal sidebar."],
-      ["side", '"left" | "right"', '"left"', "Posisi sidebar."],
-      ["width", "string", '"260px"', "Lebar sidebar dalam keadaan terbuka."],
+      ["defaultCollapsed", "boolean", "false", "Initial collapsed state."],
+      ["side", '"left" | "right"', '"left"', "Sidebar edge placement."],
+      ["width", "string", '"260px"', "Expanded sidebar width."],
     ],
     keywords: ["sidebar", "navigation", "dashboard", "menu", "app shell"],
   }),
@@ -419,29 +433,30 @@ export const extraComponents: ComponentDefinition[] = [
     name: "App bar",
     category: "Navigation",
     description:
-      "Header aplikasi untuk judul, navigasi kembali, pencarian, dan aksi kontekstual.",
+      "Top application bar for page titles, back navigation, search, and actions.",
     importName: "AppBar",
     code: snippet(
       "AppBar",
+      "app-bar",
       `    <AppBar title="Inbox" subtitle="12 new messages">
       <AppBar.Action icon={<Search />} label="Search" />
     </AppBar>`,
     ),
     props: [
-      ["title", "ReactNode", "—", "Judul halaman atau aplikasi."],
+      ["title", "ReactNode", "—", "Page or app title."],
       [
         "position",
         '"static" | "sticky" | "fixed"',
         '"sticky"',
-        "Perilaku posisi app bar.",
+        "Positioning behavior.",
       ],
       [
         "leading",
         "ReactNode",
         "—",
-        "Aksi di sisi awal seperti tombol kembali.",
+        "Leading slot such as a back button.",
       ],
-      ["trailing", "ReactNode", "—", "Aksi di sisi akhir app bar."],
+      ["trailing", "ReactNode", "—", "Trailing action slot."],
     ],
     keywords: ["app bar", "header", "navbar", "topbar", "mobile"],
   }),
@@ -450,10 +465,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Stepper",
     category: "Navigation",
     description:
-      "Indikator progres untuk proses bertahap seperti onboarding, checkout, dan setup.",
+      "Progress indicator for multi-step flows such as onboarding, checkout, and setup.",
     importName: "Stepper",
     code: snippet(
       "Stepper",
+      "stepper",
       `    <Stepper activeStep={1}>
       <Stepper.Step label="Account" />
       <Stepper.Step label="Profile" />
@@ -461,20 +477,20 @@ export const extraComponents: ComponentDefinition[] = [
     </Stepper>`,
     ),
     props: [
-      ["activeStep", "number", "0", "Indeks langkah aktif."],
+      ["activeStep", "number", "0", "Zero-based active step index."],
       [
         "orientation",
         '"horizontal" | "vertical"',
         '"horizontal"',
-        "Arah susunan langkah.",
+        "Step layout direction.",
       ],
       [
         "onStepClick",
         "(step: number) => void",
         "—",
-        "Callback saat langkah dipilih.",
+        "Callback fired when a step is clicked.",
       ],
-      ["linear", "boolean", "true", "Mengharuskan langkah berurutan."],
+      ["linear", "boolean", "true", "Requires sequential progression."],
     ],
     keywords: ["stepper", "wizard", "steps", "onboarding", "checkout"],
   }),
@@ -483,10 +499,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Command menu",
     category: "Navigation",
     description:
-      "Command palette untuk mencari halaman dan menjalankan aksi dengan keyboard.",
+      "Keyboard-driven command palette for jumping to pages and running actions.",
     importName: "CommandMenu",
     code: snippet(
       "CommandMenu",
+      "command-menu",
       `    <CommandMenu>
       <CommandMenu.Group heading="Navigation">
         <CommandMenu.Item>Go to dashboard</CommandMenu.Item>
@@ -494,24 +511,24 @@ export const extraComponents: ComponentDefinition[] = [
     </CommandMenu>`,
     ),
     props: [
-      ["open", "boolean", "—", "Status command menu."],
+      ["open", "boolean", "—", "Controlled open state."],
       [
         "onOpenChange",
         "(open: boolean) => void",
         "—",
-        "Callback saat status berubah.",
+        "Callback fired when open state changes.",
       ],
       [
         "placeholder",
         "string",
         '"Type a command..."',
-        "Placeholder input pencarian.",
+        "Search input placeholder.",
       ],
       [
         "shortcut",
         "string",
         '"mod+k"',
-        "Keyboard shortcut untuk membuka menu.",
+        "Keyboard shortcut to open the palette.",
       ],
     ],
     keywords: ["command", "palette", "search", "shortcut", "keyboard"],
@@ -521,10 +538,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Chip",
     category: "Data display",
     description:
-      "Token ringkas untuk filter, kategori, dan item terpilih dengan aksi hapus opsional.",
+      "Compact token for filters, categories, and selected items with optional remove.",
     importName: "Chip",
     code: snippet(
       "Chip",
+      "chip",
       `    <Chip variant="accent" removable onRemove={() => removeFilter()}>
       Design system
     </Chip>`,
@@ -534,11 +552,11 @@ export const extraComponents: ComponentDefinition[] = [
         "variant",
         '"neutral" | "accent" | "outline"',
         '"neutral"',
-        "Gaya visual chip.",
+        "Visual chip style.",
       ],
-      ["removable", "boolean", "false", "Menampilkan aksi hapus."],
-      ["selected", "boolean", "false", "Menandai chip sebagai aktif."],
-      ["onRemove", "() => void", "—", "Callback saat chip dihapus."],
+      ["removable", "boolean", "false", "Shows a remove button."],
+      ["selected", "boolean", "false", "Marks the chip as selected."],
+      ["onRemove", "() => void", "—", "Callback fired when removed."],
     ],
     keywords: ["chip", "tag", "filter", "token", "removable"],
   }),
@@ -547,25 +565,26 @@ export const extraComponents: ComponentDefinition[] = [
     name: "List",
     category: "Data display",
     description:
-      "Daftar item untuk navigasi, pengaturan, kontak, dan kumpulan konten sejenis.",
+      "Structured list layout for navigation, settings, contacts, and grouped items.",
     importName: "List",
     code: snippet(
       "List",
+      "list",
       `    <List>
       <List.Item title="Notifications" description="Manage alerts" />
       <List.Item title="Privacy" description="Control your data" />
     </List>`,
     ),
     props: [
-      ["divided", "boolean", "true", "Menampilkan pemisah antar item."],
-      ["interactive", "boolean", "false", "Menambahkan hover dan focus state."],
+      ["divided", "boolean", "true", "Renders dividers between items."],
+      ["interactive", "boolean", "false", "Adds hover and focus states."],
       [
         "density",
         '"compact" | "comfortable" | "spacious"',
         '"comfortable"',
-        "Mengatur kerapatan item.",
+        "Item vertical density.",
       ],
-      ["asChild", "boolean", "false", "Meneruskan props ke elemen anak."],
+      ["asChild", "boolean", "false", "Forwards props to the child element."],
     ],
     keywords: ["list", "menu", "items", "settings", "collection"],
   }),
@@ -574,10 +593,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Stat card",
     category: "Data display",
     description:
-      "Kartu metrik untuk menampilkan nilai utama, perubahan, tren, dan konteks waktu.",
+      "Metric card displaying a primary value, delta, trend indicator, and period.",
     importName: "StatCard",
     code: snippet(
       "StatCard",
+      "stat-card",
       `    <StatCard
       label="Monthly revenue"
       value="$24,500"
@@ -586,10 +606,10 @@ export const extraComponents: ComponentDefinition[] = [
     />`,
     ),
     props: [
-      ["label", "string", "—", "Nama metrik yang ditampilkan."],
-      ["value", "ReactNode", "—", "Nilai utama metrik."],
-      ["change", "number", "—", "Persentase perubahan."],
-      ["trend", '"up" | "down" | "neutral"', '"neutral"', "Arah tren metrik."],
+      ["label", "string", "—", "Metric label."],
+      ["value", "ReactNode", "—", "Primary metric value."],
+      ["change", "number", "—", "Percentage change."],
+      ["trend", '"up" | "down" | "neutral"', '"neutral"', "Trend direction."],
     ],
     keywords: ["stat", "metric", "analytics", "kpi", "dashboard"],
   }),
@@ -598,10 +618,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Timeline",
     category: "Data display",
     description:
-      "Urutan kejadian berdasarkan waktu untuk aktivitas, riwayat, dan pelacakan proses.",
+      "Chronological event sequence for activity feeds, history, and order tracking.",
     importName: "Timeline",
     code: snippet(
       "Timeline",
+      "timeline",
       `    <Timeline>
       <Timeline.Item title="Order placed" time="09:30" />
       <Timeline.Item title="Payment confirmed" time="09:32" />
@@ -612,11 +633,11 @@ export const extraComponents: ComponentDefinition[] = [
         "orientation",
         '"vertical" | "horizontal"',
         '"vertical"',
-        "Arah timeline.",
+        "Timeline direction.",
       ],
-      ["align", '"left" | "alternate"', '"left"', "Perataan konten item."],
-      ["pending", "boolean", "false", "Menambahkan item proses terakhir."],
-      ["reverse", "boolean", "false", "Membalik urutan kejadian."],
+      ["align", '"left" | "alternate"', '"left"', "Item content alignment."],
+      ["pending", "boolean", "false", "Shows an in-progress trailing item."],
+      ["reverse", "boolean", "false", "Reverses event order."],
     ],
     keywords: ["timeline", "activity", "history", "events", "tracking"],
   }),
@@ -625,11 +646,12 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Calendar",
     category: "Data display",
     description:
-      "Tampilan kalender bulanan untuk jadwal, event, dan ketersediaan tanggal.",
+      "Monthly calendar grid for schedules, events, and date availability.",
     status: "Beta",
     importName: "Calendar",
     code: snippet(
       "Calendar",
+      "calendar",
       `    <Calendar
       mode="single"
       selected={date}
@@ -642,16 +664,16 @@ export const extraComponents: ComponentDefinition[] = [
         "mode",
         '"single" | "range" | "multiple"',
         '"single"',
-        "Mode pemilihan tanggal.",
+        "Date selection mode.",
       ],
-      ["selected", "Date | DateRange", "—", "Tanggal yang dipilih."],
+      ["selected", "Date | DateRange", "—", "Currently selected date(s)."],
       [
         "events",
         "CalendarEvent[]",
         "[]",
-        "Event yang ditampilkan pada kalender.",
+        "Events rendered on the calendar.",
       ],
-      ["weekStartsOn", "0 | 1", "1", "Hari awal minggu."],
+      ["weekStartsOn", "0 | 1", "1", "First day of the week."],
     ],
     keywords: ["calendar", "schedule", "event", "date", "month"],
   }),
@@ -660,17 +682,18 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Rating",
     category: "Data display",
     description:
-      "Penilaian berbasis bintang dengan mode baca, interaktif, dan half-value.",
+      "Star rating control supporting read-only, interactive, and half-star values.",
     importName: "Rating",
     code: snippet(
       "Rating",
+      "rating",
       `    <Rating defaultValue={4} max={5} label="Product rating" />`,
     ),
     props: [
-      ["value", "number", "—", "Nilai rating saat ini."],
-      ["max", "number", "5", "Jumlah simbol rating."],
-      ["allowHalf", "boolean", "false", "Mengizinkan nilai setengah."],
-      ["readOnly", "boolean", "false", "Menonaktifkan interaksi rating."],
+      ["value", "number", "—", "Current rating value."],
+      ["max", "number", "5", "Total number of rating symbols."],
+      ["allowHalf", "boolean", "false", "Enables half-step selection."],
+      ["readOnly", "boolean", "false", "Disables interaction."],
     ],
     keywords: ["rating", "stars", "review", "score", "feedback"],
   }),
@@ -679,25 +702,26 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Carousel",
     category: "Data display",
     description:
-      "Deretan konten horizontal dengan navigasi, indikator, swipe, dan loop opsional.",
+      "Horizontal content strip with controls, indicators, swipe, and optional looping.",
     importName: "Carousel",
     code: snippet(
       "Carousel",
+      "carousel",
       `    <Carousel loop>
       <Carousel.Item>First slide</Carousel.Item>
       <Carousel.Item>Second slide</Carousel.Item>
     </Carousel>`,
     ),
     props: [
-      ["loop", "boolean", "false", "Mengulang slide setelah slide terakhir."],
-      ["autoPlay", "boolean", "false", "Memutar slide secara otomatis."],
+      ["loop", "boolean", "false", "Wraps back to the first slide."],
+      ["autoPlay", "boolean", "false", "Automatically advances slides."],
       [
         "orientation",
         '"horizontal" | "vertical"',
         '"horizontal"',
-        "Arah perpindahan slide.",
+        "Slide transition direction.",
       ],
-      ["showIndicators", "boolean", "true", "Menampilkan indikator slide."],
+      ["showIndicators", "boolean", "true", "Displays slide dot indicators."],
     ],
     keywords: ["carousel", "slider", "gallery", "slides", "swipe"],
   }),
@@ -706,11 +730,12 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Chart",
     category: "Data display",
     description:
-      "Visualisasi data line, bar, area, dan donut dengan tooltip dan responsive layout.",
+      "Responsive line, bar, area, and donut data visualizations with tooltips.",
     status: "Beta",
     importName: "Chart",
     code: snippet(
       "Chart",
+      "chart",
       `    <Chart
       type="area"
       data={analytics}
@@ -723,16 +748,16 @@ export const extraComponents: ComponentDefinition[] = [
         "type",
         '"line" | "bar" | "area" | "donut"',
         '"line"',
-        "Jenis visualisasi data.",
+        "Chart visualization type.",
       ],
       [
         "data",
         "Record<string, unknown>[]",
         "[]",
-        "Dataset yang divisualisasikan.",
+        "Dataset to visualize.",
       ],
-      ["series", "ChartSeries[]", "[]", "Konfigurasi seri data."],
-      ["showLegend", "boolean", "true", "Menampilkan legenda grafik."],
+      ["series", "ChartSeries[]", "[]", "Data series configuration."],
+      ["showLegend", "boolean", "true", "Shows the chart legend."],
     ],
     keywords: ["chart", "graph", "analytics", "line", "bar", "donut"],
   }),
@@ -741,10 +766,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Empty state",
     category: "Feedback",
     description:
-      "Pesan ketika belum ada data, hasil pencarian kosong, atau fitur belum digunakan.",
+      "Helpful fallback message when a list, search result, or view has no data.",
     importName: "EmptyState",
     code: snippet(
       "EmptyState",
+      "empty-state",
       `    <EmptyState
       title="No projects yet"
       description="Create your first project to get started."
@@ -752,10 +778,10 @@ export const extraComponents: ComponentDefinition[] = [
     />`,
     ),
     props: [
-      ["title", "string", "—", "Judul kondisi kosong."],
-      ["description", "string", "—", "Penjelasan dan arahan berikutnya."],
-      ["icon", "ReactNode", "—", "Ilustrasi atau ikon pendukung."],
-      ["action", "ReactNode", "—", "Aksi utama untuk mengubah kondisi kosong."],
+      ["title", "string", "—", "Empty state heading."],
+      ["description", "string", "—", "Explanation and next step."],
+      ["icon", "ReactNode", "—", "Supporting icon or graphic."],
+      ["action", "ReactNode", "—", "Primary CTA to populate content."],
     ],
     keywords: [
       "empty",
@@ -770,22 +796,23 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Spinner",
     category: "Feedback",
     description:
-      "Indikator loading untuk proses singkat dengan ukuran dan accessible label.",
+      "Loading indicator for short operations with size variants and accessible label.",
     importName: "Spinner",
     code: snippet(
       "Spinner",
+      "spinner",
       `    <Spinner size="md" label="Loading projects" />`,
     ),
     props: [
-      ["size", '"sm" | "md" | "lg"', '"md"', "Ukuran indikator loading."],
-      ["label", "string", '"Loading"', "Label untuk screen reader."],
+      ["size", '"sm" | "md" | "lg"', '"md"', "Spinner size."],
+      ["label", "string", '"Loading"', "Screen reader status label."],
       [
         "color",
         '"current" | "accent" | "muted"',
         '"current"',
-        "Warna indikator.",
+        "Indicator color token.",
       ],
-      ["thickness", "number", "2", "Ketebalan garis spinner."],
+      ["thickness", "number", "2", "Stroke thickness in pixels."],
     ],
     keywords: ["spinner", "loading", "loader", "pending", "progress"],
   }),
@@ -794,10 +821,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Banner",
     category: "Feedback",
     description:
-      "Pesan tingkat halaman untuk informasi penting yang perlu bertahan lebih lama.",
+      "Page-level notice for persistent status updates or maintenance announcements.",
     importName: "Banner",
     code: snippet(
       "Banner",
+      "banner",
       `    <Banner variant="info" dismissible>
       Scheduled maintenance on Sunday at 02:00 UTC.
     </Banner>`,
@@ -807,11 +835,11 @@ export const extraComponents: ComponentDefinition[] = [
         "variant",
         '"info" | "success" | "warning" | "danger"',
         '"info"',
-        "Warna semantik banner.",
+        "Semantic banner color.",
       ],
-      ["dismissible", "boolean", "false", "Menampilkan tombol tutup."],
-      ["action", "ReactNode", "—", "Aksi terkait pesan banner."],
-      ["sticky", "boolean", "false", "Menempel di bagian atas viewport."],
+      ["dismissible", "boolean", "false", "Shows a dismiss button."],
+      ["action", "ReactNode", "—", "Optional inline action."],
+      ["sticky", "boolean", "false", "Pins banner to the top viewport edge."],
     ],
     keywords: ["banner", "announcement", "notice", "alert", "page"],
   }),
@@ -820,10 +848,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Drawer",
     category: "Overlays",
     description:
-      "Panel dari tepi layar untuk navigasi, filter, detail, dan bottom sheet mobile.",
+      "Edge panel overlay for navigation, filters, details, and mobile bottom sheets.",
     importName: "Drawer",
     code: snippet(
       "Drawer",
+      "drawer",
       `    <Drawer side="right">
       <Drawer.Trigger>Open filters</Drawer.Trigger>
       <Drawer.Content>
@@ -836,20 +865,20 @@ export const extraComponents: ComponentDefinition[] = [
         "side",
         '"top" | "right" | "bottom" | "left"',
         '"right"',
-        "Arah panel muncul.",
+        "Edge from which the drawer enters.",
       ],
-      ["open", "boolean", "—", "Status drawer untuk mode terkontrol."],
+      ["open", "boolean", "—", "Controlled open state."],
       [
         "onOpenChange",
         "(open: boolean) => void",
         "—",
-        "Callback saat status berubah.",
+        "Callback fired when open state changes.",
       ],
       [
         "size",
         '"sm" | "md" | "lg" | "full"',
         '"md"',
-        "Lebar atau tinggi drawer.",
+        "Drawer width or height.",
       ],
     ],
     keywords: ["drawer", "sheet", "bottom sheet", "sidebar", "panel"],
@@ -859,34 +888,35 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Popover",
     category: "Overlays",
     description:
-      "Konten mengambang yang dipicu interaksi untuk detail, form singkat, dan quick actions.",
+      "Floating surface triggered by interaction for compact details or quick forms.",
     importName: "Popover",
     code: snippet(
       "Popover",
+      "popover",
       `    <Popover>
       <Popover.Trigger>View profile</Popover.Trigger>
       <Popover.Content>Profile details</Popover.Content>
     </Popover>`,
     ),
     props: [
-      ["open", "boolean", "—", "Status popover."],
+      ["open", "boolean", "—", "Controlled open state."],
       [
         "onOpenChange",
         "(open: boolean) => void",
         "—",
-        "Callback saat status berubah.",
+        "Callback fired when open state changes.",
       ],
       [
         "side",
         '"top" | "right" | "bottom" | "left"',
         '"bottom"',
-        "Posisi konten.",
+        "Placement side relative to trigger.",
       ],
       [
         "align",
         '"start" | "center" | "end"',
         '"center"',
-        "Perataan terhadap trigger.",
+        "Alignment along the trigger.",
       ],
     ],
     keywords: ["popover", "floating", "quick action", "profile", "overlay"],
@@ -896,10 +926,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Context menu",
     category: "Overlays",
     description:
-      "Menu klik kanan untuk aksi kontekstual pada item, canvas, atau area kerja.",
+      "Right-click menu providing contextual actions on items or workspace areas.",
     importName: "ContextMenu",
     code: snippet(
       "ContextMenu",
+      "context-menu",
       `    <ContextMenu>
       <ContextMenu.Trigger>Right-click this card</ContextMenu.Trigger>
       <ContextMenu.Content>
@@ -913,11 +944,11 @@ export const extraComponents: ComponentDefinition[] = [
         "onOpenChange",
         "(open: boolean) => void",
         "—",
-        "Callback saat menu berubah status.",
+        "Callback fired when open state changes.",
       ],
-      ["modal", "boolean", "true", "Mengunci interaksi di luar menu."],
-      ["alignOffset", "number", "0", "Offset perataan menu."],
-      ["collisionPadding", "number", "8", "Jarak aman dari tepi viewport."],
+      ["modal", "boolean", "true", "Blocks background interaction while open."],
+      ["alignOffset", "number", "0", "Alignment offset in pixels."],
+      ["collisionPadding", "number", "8", "Viewport edge padding in pixels."],
     ],
     keywords: ["context menu", "right click", "actions", "menu", "desktop"],
   }),
@@ -926,23 +957,27 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Divider",
     category: "Layout",
     description:
-      "Pemisah visual horizontal atau vertikal untuk mengelompokkan konten terkait.",
+      "Horizontal or vertical rule separating related sections of content.",
     importName: "Divider",
-    code: snippet("Divider", `    <Divider label="or continue with" />`),
+    code: snippet(
+      "Divider",
+      "divider",
+      `    <Divider label="or continue with" />`,
+    ),
     props: [
       [
         "orientation",
         '"horizontal" | "vertical"',
         '"horizontal"',
-        "Arah garis pemisah.",
+        "Divider direction.",
       ],
-      ["label", "ReactNode", "—", "Konten opsional di tengah divider."],
-      ["variant", '"solid" | "dashed"', '"solid"', "Gaya garis pemisah."],
+      ["label", "ReactNode", "—", "Optional centered label."],
+      ["variant", '"solid" | "dashed"', '"solid"', "Line style."],
       [
         "decorative",
         "boolean",
         "true",
-        "Menyembunyikan divider dari screen reader.",
+        "Hides divider from screen readers.",
       ],
     ],
     keywords: ["divider", "separator", "line", "layout", "spacing"],
@@ -952,10 +987,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Scroll area",
     category: "Layout",
     description:
-      "Area scroll kustom yang konsisten lintas browser dengan scrollbar yang dapat diatur.",
+      "Consistent scrollable container with styled scrollbars across browsers.",
     importName: "ScrollArea",
     code: snippet(
       "ScrollArea",
+      "scroll-area",
       `    <ScrollArea maxHeight={320} className="rounded-xl border">
       <LongContent />
     </ScrollArea>`,
@@ -965,15 +1001,15 @@ export const extraComponents: ComponentDefinition[] = [
         "orientation",
         '"vertical" | "horizontal" | "both"',
         '"vertical"',
-        "Arah scrolling.",
+        "Scroll direction.",
       ],
-      ["maxHeight", "string | number", "—", "Batas tinggi area scroll."],
-      ["scrollbarSize", '"sm" | "md"', '"sm"', "Ukuran scrollbar kustom."],
+      ["maxHeight", "string | number", "—", "Maximum container height."],
+      ["scrollbarSize", '"sm" | "md"', '"sm"', "Custom scrollbar thickness."],
       [
         "type",
         '"auto" | "always" | "hover"',
         '"hover"',
-        "Kapan scrollbar ditampilkan.",
+        "Scrollbar visibility behavior.",
       ],
     ],
     keywords: ["scroll", "scrollbar", "overflow", "layout", "panel"],
@@ -983,29 +1019,30 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Stack",
     category: "Layout",
     description:
-      "Primitive flex untuk menyusun elemen vertical atau horizontal dengan gap konsisten.",
+      "Flex layout primitive arranging children vertically or horizontally with consistent gaps.",
     importName: "Stack",
     code: snippet(
       "Stack",
+      "stack",
       `    <Stack direction="row" gap="md" align="center">
-      <Avatar fallback="AN" />
-      <Text>Anisa Nuraini</Text>
+      <Avatar fallback="AX" />
+      <span>Alex Morgan</span>
     </Stack>`,
     ),
     props: [
-      ["direction", '"row" | "column"', '"column"', "Arah susunan elemen."],
+      ["direction", '"row" | "column"', '"column"', "Axis direction."],
       [
         "gap",
         '"xs" | "sm" | "md" | "lg" | "xl"',
         '"md"',
-        "Jarak antar elemen.",
+        "Spacing between children.",
       ],
-      ["align", 'CSSProperties["alignItems"]', "—", "Perataan cross axis."],
+      ["align", 'CSSProperties["alignItems"]', "—", "Cross-axis alignment."],
       [
         "justify",
         'CSSProperties["justifyContent"]',
         "—",
-        "Perataan main axis.",
+        "Main-axis alignment.",
       ],
     ],
     keywords: ["stack", "flex", "layout", "spacing", "primitive"],
@@ -1015,10 +1052,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Grid",
     category: "Layout",
     description:
-      "Layout responsif berbasis CSS Grid untuk menyusun konten dalam kolom dan baris.",
+      "Responsive CSS Grid wrapper for arranging content into columns and rows.",
     importName: "Grid",
     code: snippet(
       "Grid",
+      "grid",
       `    <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
       <Card>Analytics</Card>
       <Card>Customers</Card>
@@ -1030,15 +1068,15 @@ export const extraComponents: ComponentDefinition[] = [
         "columns",
         "number | ResponsiveValue",
         "1",
-        "Jumlah kolom pada setiap breakpoint.",
+        "Column count per breakpoint.",
       ],
-      ["gap", "string | number", '"md"', "Jarak antar grid item."],
-      ["minItemWidth", "string", "—", "Lebar minimum untuk auto-fit grid."],
+      ["gap", "string | number", '"md"', "Gap between grid items."],
+      ["minItemWidth", "string", "—", "Minimum track width for auto-fit."],
       [
         "align",
         '"start" | "center" | "end" | "stretch"',
         '"stretch"',
-        "Perataan item secara vertikal.",
+        "Vertical item alignment.",
       ],
     ],
     keywords: ["grid", "layout", "columns", "responsive", "primitive"],
@@ -1048,11 +1086,12 @@ export const extraComponents: ComponentDefinition[] = [
     name: "App shell",
     category: "Layout",
     description:
-      "Kerangka aplikasi lengkap yang menggabungkan sidebar, app bar, konten, dan mobile nav.",
+      "Full application frame combining sidebar, header, main content, and mobile nav.",
     status: "Beta",
     importName: "AppShell",
     code: snippet(
       "AppShell",
+      "app-shell",
       `    <AppShell
       sidebar={<Sidebar />}
       header={<AppBar title="Dashboard" />}
@@ -1062,10 +1101,10 @@ export const extraComponents: ComponentDefinition[] = [
     </AppShell>`,
     ),
     props: [
-      ["sidebar", "ReactNode", "—", "Navigasi utama untuk desktop."],
-      ["header", "ReactNode", "—", "Header aplikasi atau halaman."],
-      ["mobileNav", "ReactNode", "—", "Navigasi bawah untuk mobile."],
-      ["maxWidth", "string", '"1440px"', "Batas lebar konten utama."],
+      ["sidebar", "ReactNode", "—", "Desktop sidebar navigation."],
+      ["header", "ReactNode", "—", "Top app bar or header."],
+      ["mobileNav", "ReactNode", "—", "Mobile bottom navigation."],
+      ["maxWidth", "string", '"1440px"', "Maximum main content width."],
     ],
     keywords: ["app shell", "layout", "dashboard", "sidebar", "application"],
   }),
@@ -1074,10 +1113,11 @@ export const extraComponents: ComponentDefinition[] = [
     name: "Accent switcher",
     category: "Theme",
     description:
-      "Pemilih warna aksen global dengan preset yang aksesibel, persistensi, dan dukungan light/dark mode.",
+      "Global accent color picker with accessible presets, persistence, and dark mode support.",
     importName: "AccentSwitcher",
     code: snippet(
       "AccentSwitcher",
+      "accent-switcher",
       `    <AccentSwitcher
       defaultValue="blue"
       showLabels
@@ -1089,25 +1129,25 @@ export const extraComponents: ComponentDefinition[] = [
         "value",
         '"blue" | "violet" | "emerald" | "rose" | "orange"',
         "—",
-        "Aksen aktif untuk mode terkontrol.",
+        "Controlled accent value.",
       ],
       [
         "defaultValue",
         "Accent",
         '"blue"',
-        "Aksen awal untuk mode uncontrolled.",
+        "Initial uncontrolled accent.",
       ],
       [
         "onValueChange",
         "(accent: Accent) => void",
         "—",
-        "Callback saat warna aksen berubah.",
+        "Callback fired when the accent changes.",
       ],
       [
         "showLabels",
         "boolean",
         "false",
-        "Menampilkan nama preset di bawah swatch.",
+        "Displays preset names below swatches.",
       ],
     ],
     keywords: [

@@ -383,7 +383,7 @@ export function TreeViewPreview({ detailed }: { detailed?: boolean }) {
             <button
               type="button"
               onClick={() => toggle(node.id)}
-              aria-label={`Buka atau tutup ${node.label}`}
+              aria-label={`Toggle ${node.label}`}
               className="text-[var(--muted)]"
             >
               {isOpen ? (
@@ -404,7 +404,7 @@ export function TreeViewPreview({ detailed }: { detailed?: boolean }) {
                   : [...current, node.id],
               )
             }
-            aria-label={`Pilih ${node.label}`}
+            aria-label={`Select ${node.label}`}
             className={cn(
               "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border",
               isChecked

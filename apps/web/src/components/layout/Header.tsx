@@ -57,7 +57,7 @@ export function Logo({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
-      aria-label="Beranda AG UI"
+      aria-label="AG UI home"
     >
       <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--ink)] font-display text-[11px] font-extrabold tracking-[-0.06em] text-[var(--surface)]">
         AG
@@ -91,18 +91,18 @@ function SearchCommand({
       {
         id: "__audit",
         name: "Coverage Audit",
-        category: "Halaman",
-        description: "Matriks kelengkapan komponen per jenis aplikasi.",
+        category: "Pages",
+        description: "Component readiness matrix by application type.",
         path: "/audit",
-        keywords: ["audit", "coverage", "matriks", "kelengkapan"],
+        keywords: ["audit", "coverage", "matrix", "readiness"],
       },
       {
         id: "__docs",
-        name: "Dokumentasi",
-        category: "Halaman",
-        description: "Panduan instalasi, design tokens, dan aksesibilitas.",
+        name: "Documentation",
+        category: "Pages",
+        description: "Installation guide, design tokens, and accessibility.",
         path: "/docs",
-        keywords: ["docs", "instalasi", "tokens", "a11y"],
+        keywords: ["docs", "installation", "tokens", "a11y"],
       },
       ...components.map((item) => ({
         id: item.id,
@@ -261,9 +261,9 @@ function SearchCommand({
           {results.length === 0 && (
             <div className="px-4 py-12 text-center">
               <Search className="mx-auto h-6 w-6 text-[var(--muted)]" />
-              <p className="mt-3 text-sm font-semibold">Tidak ada hasil</p>
+              <p className="mt-3 text-sm font-semibold">No results found</p>
               <p className="mt-1 text-xs text-[var(--muted)]">
-                Coba kata kunci seperti “button”, “audit”, atau “form”.
+                Try keywords like “button”, “audit”, or “form”.
               </p>
             </div>
           )}
@@ -271,10 +271,10 @@ function SearchCommand({
         <div className="flex items-center justify-between border-t border-[var(--line)] bg-[var(--surface-subtle)] px-4 py-2.5 text-[10px] text-[var(--muted)]">
           <span className="flex items-center gap-1.5">
             <Kbd>↑</Kbd>
-            <Kbd>↓</Kbd> navigasi · <Kbd>↵</Kbd> buka
+            <Kbd>↓</Kbd> navigate · <Kbd>↵</Kbd> open
           </span>
           <span className="flex items-center gap-1">
-            <Kbd>esc</Kbd> tutup
+            <Kbd>esc</Kbd> close
           </span>
         </div>
       </div>
@@ -317,7 +317,7 @@ function AccentMenu({
         type="button"
         onClick={() => setOpen((value) => !value)}
         className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] transition hover:text-[var(--ink)]"
-        aria-label="Ubah warna aksen"
+        aria-label="Change accent color"
         aria-haspopup="dialog"
         aria-expanded={open}
       >
@@ -326,14 +326,14 @@ function AccentMenu({
       {open && (
         <div
           role="dialog"
-          aria-label="Pilih warna aksen"
+          aria-label="Choose accent color"
           className="animate-enter absolute right-0 top-11 z-[70] w-[280px] rounded-2xl border border-[var(--line)] bg-[var(--surface-raised)] p-4 shadow-2xl"
         >
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-bold">Warna aksen</p>
+              <p className="text-xs font-bold">Accent color</p>
               <p className="mt-1 text-[10px] text-[var(--muted)]">
-                Sesuaikan nuansa AG UI dengan brand Anda.
+                Match AG UI to your brand palette.
               </p>
             </div>
             <span className="rounded-md bg-[var(--accent-soft)] px-2 py-1 text-[9px] font-bold text-[var(--accent)]">
@@ -347,8 +347,7 @@ function AccentMenu({
             className="mt-4"
           />
           <p className="mt-4 border-t border-[var(--line)] pt-3 text-[9px] leading-relaxed text-[var(--muted)]">
-            Preferensi tersimpan di perangkat ini dan otomatis menyesuaikan mode
-            terang maupun gelap.
+            Saved locally on this device and adapts to light and dark mode.
           </p>
         </div>
       )}
@@ -393,7 +392,7 @@ export function Header({
           <Logo onClick={() => go("/")} />
           <nav
             className="ml-4 hidden items-center gap-1 md:flex"
-            aria-label="Navigasi utama"
+            aria-label="Main navigation"
           >
             {navItems.map((item) => {
               const active = route.page === item.page;

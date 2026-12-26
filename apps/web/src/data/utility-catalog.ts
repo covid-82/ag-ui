@@ -6,11 +6,12 @@ export const utilityComponents: ComponentDefinition[] = [
     name: "Tree View",
     category: "Navigation",
     description:
-      "Navigasi struktur hierarkis seperti folder file, kategori produk, atau struktur organisasi.",
+      "Hierarchical navigation for file folders, product categories, or org charts.",
     status: "Beta",
     version: "1.0.0",
     importName: "TreeView",
-    code: `import { TreeView } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { TreeView } from "@/components/ui/tree-view";
 
 export function Example() {
   return (
@@ -28,19 +29,19 @@ export function Example() {
         name: "items",
         type: "TreeNode[]",
         defaultValue: "[]",
-        description: "Struktur data node bersarang.",
+        description: "Nested tree node data structure.",
       },
       {
         name: "defaultExpanded",
         type: "string[]",
         defaultValue: "[]",
-        description: "Daftar ID node yang terbuka sejak awal.",
+        description: "Node IDs expanded on initial render.",
       },
       {
         name: "selectable",
         type: "boolean",
         defaultValue: "true",
-        description: "Mengaktifkan seleksi checkbox per node.",
+        description: "Enables checkbox selection per node.",
       },
     ],
     keywords: ["tree", "folder", "hierarchy", "file explorer", "navigation"],
@@ -50,11 +51,12 @@ export function Example() {
     name: "Diff Viewer",
     category: "Data display",
     description:
-      "Menampilkan perubahan baris kode atau konfigurasi secara berdampingan maupun unified.",
+      "Displays code or config changes in side-by-side or unified views.",
     status: "Beta",
     version: "1.0.0",
     importName: "DiffViewer",
-    code: `import { DiffViewer } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { DiffViewer } from "@/components/ui/diff-viewer";
 
 export function Example() {
   return (
@@ -70,19 +72,19 @@ export function Example() {
         name: "filename",
         type: "string",
         defaultValue: "—",
-        description: "Nama file yang ditampilkan pada header diff.",
+        description: "Filename shown in the diff header.",
       },
       {
         name: "oldValue",
         type: "string",
         defaultValue: '""',
-        description: "Teks sebelum perubahan.",
+        description: "Original text before changes.",
       },
       {
         name: "newValue",
         type: "string",
         defaultValue: '""',
-        description: "Teks setelah perubahan.",
+        description: "Updated text after changes.",
       },
     ],
     keywords: ["diff", "code", "changes", "git", "comparison"],
@@ -92,11 +94,12 @@ export function Example() {
     name: "Kbd",
     category: "Utilities",
     description:
-      "Badge tombol keyboard untuk mendokumentasikan pintasan (shortcut) secara semantik.",
+      "Semantic keyboard key badge for documenting shortcuts.",
     status: "Stable",
     version: "1.0.0",
     importName: "Kbd",
-    code: `import { Kbd } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Kbd } from "@/components/ui/kbd";
 
 export function Example() {
   return (
@@ -111,7 +114,7 @@ export function Example() {
         name: "children",
         type: "ReactNode",
         defaultValue: "—",
-        description: "Label tombol keyboard yang ditampilkan.",
+        description: "Key label to render.",
       },
     ],
     keywords: ["kbd", "keyboard", "shortcut", "hotkey", "key"],
@@ -121,18 +124,18 @@ export function Example() {
     name: "Visually Hidden",
     category: "Utilities",
     description:
-      "Menyembunyikan konten secara visual namun tetap terbaca oleh screen reader (WCAG).",
+      "Hides content visually while keeping it accessible to screen readers.",
     status: "Stable",
     version: "1.0.0",
     importName: "VisuallyHidden",
-    code: `import { VisuallyHidden } from "@ag-ui/react";
+    code: `import { VisuallyHidden } from "@adgzmn/ag-ui";
 import { Trash2 } from "lucide-react";
 
 export function Example() {
   return (
     <button type="button">
       <Trash2 size={16} aria-hidden="true" />
-      <VisuallyHidden>Hapus item</VisuallyHidden>
+      <VisuallyHidden>Delete item</VisuallyHidden>
     </button>
   );
 }`,
@@ -141,7 +144,7 @@ export function Example() {
         name: "children",
         type: "ReactNode",
         defaultValue: "—",
-        description: "Teks aksesibilitas khusus pembaca layar.",
+        description: "Screen-reader-only text content.",
       },
     ],
     keywords: ["sr-only", "screen reader", "a11y", "accessibility", "hidden"],
@@ -151,11 +154,11 @@ export function Example() {
     name: "Skip Link",
     category: "Utilities",
     description:
-      "Tautan lompat langsung ke konten utama yang muncul saat pengguna menavigasi dengan Tab.",
+      "Jump link to the main landmark that appears on initial Tab focus.",
     status: "Stable",
     version: "1.0.0",
     importName: "SkipLink",
-    code: `import { SkipLink } from "@ag-ui/react";
+    code: `import { SkipLink } from "@adgzmn/ag-ui";
 
 export function Example() {
   return <SkipLink targetId="main-content" />;
@@ -165,13 +168,13 @@ export function Example() {
         name: "targetId",
         type: "string",
         defaultValue: '"main-content"',
-        description: "ID elemen tujuan landmark utama.",
+        description: "Target landmark element ID.",
       },
       {
         name: "label",
         type: "string",
-        defaultValue: '"Lompat ke konten utama"',
-        description: "Teks tautan saat fokus aktif.",
+        defaultValue: '"Skip to main content"',
+        description: "Link text shown when focused.",
       },
     ],
     keywords: ["skip", "a11y", "keyboard", "navigation", "landmark"],

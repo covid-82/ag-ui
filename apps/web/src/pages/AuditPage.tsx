@@ -91,26 +91,26 @@ const appNeeds = [
 const gaps = [
   {
     area: "Kanban & Drag-and-Drop",
-    reason: "Membutuhkan interaksi drag-and-drop dan keyboard reorder spesifik.",
-    suggestion: "Integrasikan @dnd-kit dengan Surface dan Card AG UI.",
+    reason: "Requires custom pointer drag-and-drop and keyboard reordering.",
+    suggestion: "Pair @dnd-kit with AG UI Card and surface tokens.",
     severity: "low" as const,
   },
   {
     area: "Rich Text Editor",
-    reason: "Editor WYSIWYG memerlukan engine dokumen seperti Lexical atau Tiptap.",
-    suggestion: "Gunakan Textarea untuk input ringan atau bungkus editor eksternal dengan token AG UI.",
+    reason: "WYSIWYG editing needs a dedicated document engine like Lexical or Tiptap.",
+    suggestion: "Use Textarea for plain input or wrap an external editor with AG UI tokens.",
     severity: "medium" as const,
   },
   {
     area: "Virtualized Long List",
-    reason: "Dataset ribuan baris membutuhkan windowing agar frame rate stabil.",
-    suggestion: "Kombinasikan Table/List dengan @tanstack/react-virtual.",
+    reason: "Datasets with thousands of rows need windowing to keep frame rates stable.",
+    suggestion: "Combine Table or List markup with @tanstack/react-virtual.",
     severity: "low" as const,
   },
   {
     area: "Real-Time Map & Geo",
-    reason: "Peta interaktif memerlukan SDK khusus (Mapbox / Leaflet).",
-    suggestion: "Gunakan container Panel + Drawer untuk detail lokasi.",
+    reason: "Interactive maps require a specialized SDK (Mapbox or Leaflet).",
+    suggestion: "Use Card and Drawer containers for location details.",
     severity: "medium" as const,
   },
 ];
@@ -127,8 +127,8 @@ export function AuditPage({ navigate }: AuditPageProps) {
     );
   }, [query]);
 
-  const stableCount = components.filter((c) => c.status === "Stable").length;
-  const betaCount = components.filter((c) => c.status === "Beta").length;
+  const packagedCount = 9;
+  const patternCount = components.length - packagedCount;
 
   return (
     <main id="main-content">
@@ -146,44 +146,44 @@ export function AuditPage({ navigate }: AuditPageProps) {
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
               <p className="text-xs font-medium text-[var(--muted)]">
-                Total components
+                Total catalog
               </p>
               <p className="mt-2 font-display text-3xl font-extrabold">
                 {components.length}
               </p>
               <p className="mt-1 text-xs text-[var(--muted)]">
-                {categories.length} kategori terstruktur
+                {categories.length} structured categories
               </p>
             </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
               <p className="text-xs font-medium text-[var(--muted)]">
-                Status Stable
+                Packaged (@adgzmn/ag-ui)
               </p>
               <p className="mt-2 font-display text-3xl font-extrabold text-[var(--success)]">
-                {stableCount}
+                {packagedCount}
               </p>
               <p className="mt-1 text-xs text-[var(--muted)]">
-                Siap pakai di produksi
+                Installable via npm
               </p>
             </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
               <p className="text-xs font-medium text-[var(--muted)]">
-                Status Beta
+                Copy-paste patterns
               </p>
               <p className="mt-2 font-display text-3xl font-extrabold text-[var(--accent)]">
-                {betaCount}
+                {patternCount}
               </p>
               <p className="mt-1 text-xs text-[var(--muted)]">
-                API sedang disempurnakan
+                Source previews to adapt locally
               </p>
             </div>
           </div>
 
           <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold">Uji tema aksen secara langsung</p>
+              <p className="text-xs font-bold">Test accent themes live</p>
               <p className="mt-1 text-xs text-[var(--muted)]">
-                Seluruh komponen dan halaman audit membaca CSS tokens global.
+                All components and audit views read global CSS tokens.
               </p>
             </div>
             <AccentSwitcher
@@ -201,11 +201,11 @@ export function AuditPage({ navigate }: AuditPageProps) {
             <div className="flex items-center gap-2 text-[var(--accent)]">
               <ShieldCheck className="h-4 w-4" />
               <span className="text-xs font-semibold">
-                Matriks kebutuhan
+                Requirements matrix
               </span>
             </div>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight">
-              Cakupan per skenario aplikasi
+              Coverage by application type
             </h2>
           </div>
           <div className="relative w-full sm:w-72">
@@ -213,8 +213,8 @@ export function AuditPage({ navigate }: AuditPageProps) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter jenis aplikasi..."
-              aria-label="Filter jenis aplikasi"
+              placeholder="Filter app types..."
+              aria-label="Filter app types"
               className="h-10 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] pl-9 pr-3 text-xs outline-none focus:border-[var(--accent)]"
             />
           </div>
@@ -244,16 +244,16 @@ export function AuditPage({ navigate }: AuditPageProps) {
 
         <div className="mt-14">
           <h2 className="font-display text-xl font-bold tracking-tight">
-            Celah yang disengaja (di luar cakupan inti)
+            Intentional gaps (out of core scope)
           </h2>
           <div className="mt-4 overflow-x-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--line)] bg-[var(--surface-subtle)] text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                <tr className="border-b border-[var(--line)] bg-[var(--surface-subtle)] text-[11px] font-semibold text-[var(--muted)]">
                   <th className="px-4 py-3">Area</th>
-                  <th className="px-4 py-3">Alasan</th>
-                  <th className="px-4 py-3">Rekomendasi</th>
-                  <th className="px-4 py-3">Prioritas</th>
+                  <th className="px-4 py-3">Reason</th>
+                  <th className="px-4 py-3">Recommendation</th>
+                  <th className="px-4 py-3">Priority</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--line)]">
@@ -289,10 +289,10 @@ export function AuditPage({ navigate }: AuditPageProps) {
           <div className="flex items-start gap-3">
             <CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
             <div>
-              <p className="text-xs font-bold">Butuh komponen tambahan?</p>
+              <p className="text-xs font-bold">Need another component?</p>
               <p className="mt-1 text-xs text-[var(--muted)]">
-                Lihat panduan arsitektur dan konvensi token sebelum menambah
-                primitive baru.
+                Review the architecture and token conventions before adding a
+                new primitive.
               </p>
             </div>
           </div>
@@ -314,7 +314,7 @@ export function AuditPage({ navigate }: AuditPageProps) {
               <Layers3 className="h-4 w-4" />
             </span>
             <h2 className="font-display text-2xl font-bold tracking-tight">
-              Inventaris lengkap ({components.length})
+              Full inventory ({components.length})
             </h2>
           </div>
           <div className="mt-8 space-y-4">
@@ -354,23 +354,24 @@ export function AuditPage({ navigate }: AuditPageProps) {
       </section>
 
       <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[var(--ink)] p-8 text-[var(--surface)] sm:flex-row sm:items-center sm:p-10">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-8 text-[var(--ink)] sm:flex-row sm:items-center sm:p-10">
           <div className="flex items-start gap-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
               <Smartphone className="h-5 w-5" />
             </span>
             <div>
               <h3 className="font-display text-lg font-bold">
-                Jelajahi semua komponen secara langsung
+                Explore all components live
               </h3>
-              <p className="mt-2 max-w-md text-xs leading-relaxed opacity-70">
-                {components.length} komponen dengan preview interaktif, API
-                reference, dan contoh kode.
+              <p className="mt-2 max-w-md text-xs leading-relaxed text-[var(--muted)]">
+                {components.length} components with interactive previews, prop
+                tables, and usage snippets.
               </p>
             </div>
           </div>
           <Button
-            className="shrink-0 bg-white text-[#171916] hover:bg-white/90"
+            className="shrink-0"
+            variant="accent"
             onClick={() => navigate("/components/button")}
             trailingIcon={<ArrowRight className="h-4 w-4" />}
           >

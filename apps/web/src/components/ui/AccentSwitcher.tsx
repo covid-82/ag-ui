@@ -29,7 +29,7 @@ export function AccentSwitcher({
   return (
     <div
       role="radiogroup"
-      aria-label="Warna aksen"
+      aria-label="Accent color"
       className={cn(
         showLabels ? "grid grid-cols-5 gap-2" : "flex items-center gap-2",
         className,
@@ -43,7 +43,7 @@ export function AccentSwitcher({
             type="button"
             role="radio"
             aria-checked={active}
-            aria-label={`Gunakan aksen ${preset.label}`}
+            aria-label={`Use ${preset.label} accent`}
             title={preset.label}
             onClick={() => selectAccent(preset.id)}
             className={cn(

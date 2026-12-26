@@ -328,9 +328,9 @@ export function AccentSwitcherPreview({ detailed }: { detailed?: boolean }) {
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold">Pilih warna aksen</p>
+              <p className="text-[11px] font-bold">Choose accent color</p>
               <p className="mt-1 text-[9px] text-[var(--muted)]">
-                Berlaku global di seluruh antarmuka.
+                Applied globally across the interface.
               </p>
             </div>
             <span className="rounded-md bg-[var(--accent-soft)] px-2 py-1 text-[9px] font-bold text-[var(--accent)]">
@@ -349,16 +349,16 @@ export function AccentSwitcherPreview({ detailed }: { detailed?: boolean }) {
                 <Palette className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold">Ruang kerja Anda</p>
+                <p className="text-[10px] font-bold">Your workspace</p>
                 <p className="mt-0.5 text-[8px] text-[var(--muted)]">
-                  Dipersonalisasi dengan token aksen aktif
+                  Styled with the active accent token
                 </p>
               </div>
               <button
                 type="button"
                 className="rounded-lg bg-[var(--accent)] px-3 py-2 text-[9px] font-bold text-[var(--accent-contrast)]"
               >
-                Lanjutkan
+                Continue
               </button>
             </div>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--surface-subtle)]">
@@ -391,7 +391,7 @@ export function KbdPreview({ detailed }: { detailed?: boolean }) {
           <Kbd>⌘</Kbd>
           <Kbd>K</Kbd>
           <span className="px-1 text-[11px] text-[var(--muted)]">
-            buka pencarian
+            open search
           </span>
         </div>
         {detailed && (
@@ -399,7 +399,7 @@ export function KbdPreview({ detailed }: { detailed?: boolean }) {
             <Kbd>Shift</Kbd>
             <Kbd>?</Kbd>
             <span className="px-1 text-[11px] text-[var(--muted)]">
-              bantuan pintasan
+              shortcut help
             </span>
           </div>
         )}
@@ -417,11 +417,11 @@ export function VisuallyHiddenPreview({ detailed }: { detailed?: boolean }) {
           className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--surface)]"
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" />
-          <VisuallyHidden>Hapus item</VisuallyHidden>
+          <VisuallyHidden>Delete item</VisuallyHidden>
         </button>
         <p className="max-w-xs text-center text-[10px] leading-relaxed text-[var(--muted)]">
-          Teks tombol terbaca oleh screen reader melalui primitive{" "}
-          <code className="font-mono">VisuallyHidden</code> tanpa tampil visual.
+          Button text is exposed to screen readers via{" "}
+          <code className="font-mono">VisuallyHidden</code> without rendering visually.
         </p>
       </div>
     </Frame>
@@ -436,12 +436,11 @@ export function SkipLinkPreview({ detailed }: { detailed?: boolean }) {
           type="button"
           className="rounded-lg bg-[var(--accent)] px-4 py-2 text-[11px] font-semibold text-[var(--accent-contrast)] shadow-lg"
         >
-          Lompat ke konten utama
+          Skip to main content
         </button>
         {detailed && (
           <p className="max-w-xs text-center text-[10px] leading-relaxed text-[var(--muted)]">
-            Tautan ini aktif saat pengguna keyboard menekan Tab pertama kali dan
-            sudah terpasang langsung di root aplikasi AG UI.
+            Visible on first Tab press and mounted at the application root.
           </p>
         )}
       </div>

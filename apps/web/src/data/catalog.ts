@@ -16,45 +16,44 @@ const coreComponents: ComponentDefinition[] = [
     name: "Button",
     category: "Actions",
     description:
-      "Pemicu aksi dengan hierarki yang jelas, dukungan ikon, dan status interaksi lengkap.",
+      "Action trigger with clear visual hierarchy, icon slots, and focus/disabled states.",
     status: "Stable",
     version: "1.4.0",
     importName: "Button",
-    code: `import { Button } from "@ag-ui/react";
+    code: `import { Button } from "@adgzmn/ag-ui";
 import { ArrowRight } from "lucide-react";
 
 export function Example() {
   return (
-    <Button variant="primary" size="md">
+    <Button variant="primary" size="md" trailingIcon={<ArrowRight size={16} />}>
       Continue
-      <ArrowRight size={16} />
     </Button>
   );
 }`,
     props: [
       {
         name: "variant",
-        type: '"primary" | "secondary" | "outline" | "ghost" | "danger"',
+        type: '"primary" | "secondary" | "outline" | "ghost" | "accent" | "danger"',
         defaultValue: '"primary"',
-        description: "Mengatur hierarki visual tombol.",
+        description: "Controls the visual hierarchy of the button.",
       },
       {
         name: "size",
         type: '"sm" | "md" | "lg"',
         defaultValue: '"md"',
-        description: "Mengatur tinggi dan ruang dalam tombol.",
+        description: "Controls button height and horizontal padding.",
       },
       {
         name: "disabled",
         type: "boolean",
         defaultValue: "false",
-        description: "Menonaktifkan interaksi tombol.",
+        description: "Disables button interactions.",
       },
       {
         name: "onClick",
         type: "() => void",
         defaultValue: "—",
-        description: "Callback saat tombol diaktifkan.",
+        description: "Callback fired when the button is clicked.",
       },
     ],
     keywords: ["action", "cta", "submit", "icon"],
@@ -64,11 +63,12 @@ export function Example() {
     name: "Text field",
     category: "Forms",
     description:
-      "Input teks yang aksesibel dengan label, ikon, helper text, dan validasi terintegrasi.",
+      "Accessible text input with label, leading icon, helper text, and validation message.",
     status: "Stable",
     version: "1.3.2",
     importName: "TextField",
-    code: `import { TextField } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { TextField } from "@/components/ui/text-field";
 import { Mail } from "lucide-react";
 
 export function Example() {
@@ -86,25 +86,25 @@ export function Example() {
         name: "label",
         type: "string",
         defaultValue: "—",
-        description: "Label yang terasosiasi dengan input.",
+        description: "Label associated with the input.",
       },
       {
         name: "placeholder",
         type: "string",
         defaultValue: "—",
-        description: "Petunjuk singkat format isian.",
+        description: "Short input format hint.",
       },
       {
         name: "error",
         type: "string",
         defaultValue: "—",
-        description: "Pesan validasi di bawah input.",
+        description: "Validation error message shown below the input.",
       },
       {
         name: "disabled",
         type: "boolean",
         defaultValue: "false",
-        description: "Menonaktifkan isian input.",
+        description: "Disables the input field.",
       },
     ],
     keywords: ["input", "form", "email", "validation"],
@@ -114,11 +114,12 @@ export function Example() {
     name: "Selection controls",
     category: "Forms",
     description:
-      "Checkbox, radio, dan switch untuk membantu pengguna memilih tanpa ambiguitas.",
+      "Checkbox, radio, and switch controls for clear binary and single-choice selection.",
     status: "Stable",
     version: "1.2.0",
     importName: "Checkbox, Radio, Switch",
-    code: `import { Checkbox, Radio, Switch } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Checkbox, Radio, Switch } from "@/components/ui/selection";
 
 export function Example() {
   return (
@@ -134,25 +135,25 @@ export function Example() {
         name: "checked",
         type: "boolean",
         defaultValue: "false",
-        description: "Status kontrol saat ini.",
+        description: "Current checked state.",
       },
       {
         name: "label",
         type: "string",
         defaultValue: "—",
-        description: "Teks label yang dapat diklik.",
+        description: "Clickable label text.",
       },
       {
         name: "onChange",
         type: "(checked: boolean) => void",
         defaultValue: "—",
-        description: "Callback saat status berubah.",
+        description: "Callback fired when state changes.",
       },
       {
         name: "disabled",
         type: "boolean",
         defaultValue: "false",
-        description: "Menonaktifkan kontrol.",
+        description: "Disables the control.",
       },
     ],
     keywords: ["checkbox", "radio", "switch", "toggle", "form"],
@@ -162,25 +163,25 @@ export function Example() {
     name: "Card",
     category: "Data display",
     description:
-      "Kontainer fleksibel untuk mengelompokkan informasi dan aksi yang saling berkaitan.",
+      "Flexible surface container for grouping related content and actions.",
     status: "Stable",
     version: "1.5.1",
     importName: "Card",
-    code: `import { Card, Button } from "@ag-ui/react";
+    code: `import { Button, Card, CardContent, CardFooter, CardHeader } from "@adgzmn/ag-ui";
 
 export function Example() {
   return (
     <Card className="max-w-sm">
-      <Card.Header>
-        <Card.Title>Starter plan</Card.Title>
-        <Card.Description>For personal projects.</Card.Description>
-      </Card.Header>
-      <Card.Content>
+      <CardHeader>
+        <h3 className="font-bold">Starter plan</h3>
+        <p className="text-sm text-[var(--muted)]">For personal projects.</p>
+      </CardHeader>
+      <CardContent>
         <strong>$12</strong> / month
-      </Card.Content>
-      <Card.Footer>
+      </CardContent>
+      <CardFooter>
         <Button>Choose plan</Button>
-      </Card.Footer>
+      </CardFooter>
     </Card>
   );
 }`,
@@ -189,25 +190,25 @@ export function Example() {
         name: "variant",
         type: '"elevated" | "outlined" | "filled"',
         defaultValue: '"outlined"',
-        description: "Mengatur perlakuan permukaan kartu.",
+        description: "Controls the card surface treatment.",
       },
       {
         name: "interactive",
         type: "boolean",
         defaultValue: "false",
-        description: "Menambahkan affordance hover dan fokus.",
+        description: "Adds hover and focus affordances.",
       },
       {
         name: "padding",
         type: '"sm" | "md" | "lg"',
         defaultValue: '"md"',
-        description: "Mengatur ruang dalam kartu.",
+        description: "Controls internal card spacing.",
       },
       {
         name: "asChild",
         type: "boolean",
         defaultValue: "false",
-        description: "Meneruskan props ke elemen anak.",
+        description: "Forwards props to the child element.",
       },
     ],
     keywords: ["container", "pricing", "surface", "profile"],
@@ -217,45 +218,39 @@ export function Example() {
     name: "Badge",
     category: "Data display",
     description:
-      "Label ringkas untuk menandai status, kategori, atau metadata penting.",
+      "Compact label for status indicators, categories, and metadata.",
     status: "Stable",
     version: "1.1.0",
     importName: "Badge",
-    code: `import { Badge } from "@ag-ui/react";
+    code: `import { Badge } from "@adgzmn/ag-ui";
 
 export function Example() {
   return (
     <div className="flex gap-2">
-      <Badge variant="success" dot>Active</Badge>
-      <Badge variant="neutral">Draft</Badge>
-      <Badge variant="warning">Pending</Badge>
+      <Badge tone="success">Active</Badge>
+      <Badge tone="neutral">Draft</Badge>
+      <Badge tone="warning">Pending</Badge>
     </div>
   );
 }`,
     props: [
       {
-        name: "variant",
-        type: '"neutral" | "success" | "warning" | "danger"',
+        name: "tone",
+        type: '"neutral" | "accent" | "success" | "warning" | "danger"',
         defaultValue: '"neutral"',
-        description: "Mengatur warna semantik badge.",
+        description: "Controls the semantic badge color.",
       },
       {
-        name: "dot",
-        type: "boolean",
-        defaultValue: "false",
-        description: "Menampilkan indikator titik.",
-      },
-      {
-        name: "size",
-        type: '"sm" | "md"',
-        defaultValue: '"md"',
-        description: "Mengatur ukuran badge.",
+        name: "className",
+        type: "string",
+        defaultValue: "—",
+        description: "Optional Tailwind utility classes.",
       },
       {
         name: "children",
         type: "ReactNode",
         defaultValue: "—",
-        description: "Konten label badge.",
+        description: "Badge label content.",
       },
     ],
     keywords: ["status", "label", "tag", "chip"],
@@ -265,48 +260,51 @@ export function Example() {
     name: "Tabs",
     category: "Navigation",
     description:
-      "Navigasi antartampilan setara dengan indikator aktif dan dukungan keyboard.",
+      "Switch between peer views with active indicators and arrow-key navigation.",
     status: "Stable",
     version: "1.2.3",
     importName: "Tabs",
-    code: `import { Tabs } from "@ag-ui/react";
+    code: `import { Tabs } from "@adgzmn/ag-ui";
+import { useState } from "react";
 
 export function Example() {
+  const [tab, setTab] = useState("overview");
+
   return (
-    <Tabs defaultValue="overview">
-      <Tabs.List>
-        <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
-        <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
-      </Tabs.List>
-      <Tabs.Content value="overview">Overview content</Tabs.Content>
-      <Tabs.Content value="activity">Recent activity</Tabs.Content>
-    </Tabs>
+    <Tabs
+      value={tab}
+      onValueChange={setTab}
+      items={[
+        { value: "overview", label: "Overview", content: <p>Overview content</p> },
+        { value: "activity", label: "Activity", content: <p>Recent activity</p> },
+      ]}
+    />
   );
 }`,
     props: [
       {
-        name: "defaultValue",
-        type: "string",
-        defaultValue: "—",
-        description: "Tab yang aktif secara awal.",
+        name: "items",
+        type: "TabItem[]",
+        defaultValue: "[]",
+        description: "List of tab triggers and panel contents.",
       },
       {
         name: "value",
         type: "string",
         defaultValue: "—",
-        description: "Nilai tab untuk mode terkontrol.",
+        description: "Controlled active tab value.",
       },
       {
         name: "onValueChange",
         type: "(value: string) => void",
         defaultValue: "—",
-        description: "Callback ketika tab berubah.",
+        description: "Callback fired when the active tab changes.",
       },
       {
-        name: "orientation",
-        type: '"horizontal" | "vertical"',
-        defaultValue: '"horizontal"',
-        description: "Arah navigasi tabs.",
+        name: "ariaLabel",
+        type: "string",
+        defaultValue: '"Tabs"',
+        description: "Accessible label for the tablist landmark.",
       },
     ],
     keywords: ["navigation", "segmented", "underline", "panel"],
@@ -316,11 +314,12 @@ export function Example() {
     name: "Mobile navigation",
     category: "Navigation",
     description:
-      "Bottom navigation untuk mobile app dengan active state, badge, dan area sentuh yang nyaman.",
+      "Bottom navigation bar for mobile apps with active state, badges, and comfortable touch targets.",
     status: "Beta",
     version: "0.7.0",
     importName: "MobileNav",
-    code: `import { MobileNav } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { MobileNav } from "@/components/ui/mobile-nav";
 import { Home, Search, Heart, User } from "lucide-react";
 
 export function Example() {
@@ -338,25 +337,25 @@ export function Example() {
         name: "defaultValue",
         type: "string",
         defaultValue: "—",
-        description: "Item navigasi yang aktif secara awal.",
+        description: "Initially active navigation item.",
       },
       {
         name: "value",
         type: "string",
         defaultValue: "—",
-        description: "Item aktif untuk mode terkontrol.",
+        description: "Controlled active item value.",
       },
       {
         name: "onValueChange",
         type: "(value: string) => void",
         defaultValue: "—",
-        description: "Callback ketika destinasi berubah.",
+        description: "Callback fired when the destination changes.",
       },
       {
         name: "showLabels",
         type: "boolean",
         defaultValue: "true",
-        description: "Menampilkan label di bawah setiap ikon.",
+        description: "Shows text labels beneath each icon.",
       },
     ],
     keywords: ["mobile", "bottom navigation", "app", "tab bar", "native"],
@@ -366,50 +365,43 @@ export function Example() {
     name: "Alert & Toast",
     category: "Feedback",
     description:
-      "Pesan kontekstual dan notifikasi sementara untuk mengomunikasikan status sistem.",
-    status: "Beta",
-    version: "0.9.0",
-    importName: "Alert, useToast",
-    code: `import { Alert, useToast } from "@ag-ui/react";
+      "Contextual inline messages and transient notifications for system feedback.",
+    status: "Stable",
+    version: "1.0.0",
+    importName: "Alert",
+    code: `import { Alert } from "@adgzmn/ag-ui";
 
 export function Example() {
-  const { toast } = useToast();
-
   return (
-    <>
-      <Alert variant="success" title="Changes saved">
-        Your profile has been updated.
-      </Alert>
-      <button onClick={() => toast({ title: "Saved!" })}>
-        Show toast
-      </button>
-    </>
+    <Alert tone="success" title="Changes saved">
+      Your profile has been updated.
+    </Alert>
   );
 }`,
     props: [
       {
-        name: "variant",
+        name: "tone",
         type: '"info" | "success" | "warning" | "danger"',
         defaultValue: '"info"',
-        description: "Mengatur warna dan ikon semantik.",
+        description: "Controls semantic color and icon.",
       },
       {
         name: "title",
         type: "string",
         defaultValue: "—",
-        description: "Judul pesan feedback.",
+        description: "Optional heading for the alert message.",
       },
       {
-        name: "dismissible",
-        type: "boolean",
-        defaultValue: "false",
-        description: "Menampilkan tombol tutup.",
+        name: "onDismiss",
+        type: "() => void",
+        defaultValue: "—",
+        description: "Shows a dismiss button and fires when clicked.",
       },
       {
-        name: "duration",
-        type: "number",
-        defaultValue: "5000",
-        description: "Durasi toast dalam milidetik.",
+        name: "children",
+        type: "ReactNode",
+        defaultValue: "—",
+        description: "Body content of the alert.",
       },
     ],
     keywords: ["notification", "message", "success", "error", "toast"],
@@ -419,11 +411,12 @@ export function Example() {
     name: "Data table",
     category: "Data display",
     description:
-      "Tabel responsif untuk memindai, membandingkan, dan menindaklanjuti data.",
+      "Responsive table layout for scanning, comparing, and acting on structured data.",
     status: "Beta",
     version: "0.8.2",
     importName: "DataTable",
-    code: `import { DataTable } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { DataTable } from "@/components/ui/data-table";
 
 const columns = [
   { key: "name", header: "Customer" },
@@ -439,25 +432,25 @@ export function Example() {
         name: "columns",
         type: "Column[]",
         defaultValue: "[]",
-        description: "Definisi kolom dan render cell.",
+        description: "Column definitions and cell renderers.",
       },
       {
         name: "data",
         type: "T[]",
         defaultValue: "[]",
-        description: "Koleksi data yang ditampilkan.",
+        description: "Array of row records to display.",
       },
       {
         name: "selectable",
         type: "boolean",
         defaultValue: "false",
-        description: "Mengaktifkan seleksi baris.",
+        description: "Enables row selection checkboxes.",
       },
       {
         name: "onRowClick",
         type: "(row: T) => void",
         defaultValue: "—",
-        description: "Callback ketika baris dipilih.",
+        description: "Callback fired when a row is clicked.",
       },
     ],
     keywords: ["data", "grid", "rows", "admin", "dashboard"],
@@ -467,11 +460,12 @@ export function Example() {
     name: "Select",
     category: "Forms",
     description:
-      "Pilihan tunggal dari daftar opsi dengan label, validasi, dan dukungan keyboard.",
+      "Single-value dropdown selector with label, validation, and keyboard support.",
     status: "Stable",
     version: "1.0.0",
     importName: "Select",
-    code: `import { Select } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Select } from "@/components/ui/select";
 
 export function Example() {
   return (
@@ -479,7 +473,7 @@ export function Example() {
       label="Country"
       placeholder="Choose a country"
       options={[
-        { value: "id", label: "Indonesia" },
+        { value: "us", label: "United States" },
         { value: "sg", label: "Singapore" },
       ]}
       onValueChange={(value) => console.log(value)}
@@ -491,25 +485,25 @@ export function Example() {
         name: "options",
         type: "SelectOption[]",
         defaultValue: "[]",
-        description: "Daftar opsi yang dapat dipilih.",
+        description: "List of selectable options.",
       },
       {
         name: "value",
         type: "string",
         defaultValue: "—",
-        description: "Nilai terpilih untuk mode terkontrol.",
+        description: "Controlled selected value.",
       },
       {
         name: "onValueChange",
         type: "(value: string) => void",
         defaultValue: "—",
-        description: "Callback ketika pilihan berubah.",
+        description: "Callback fired when selection changes.",
       },
       {
         name: "error",
         type: "string",
         defaultValue: "—",
-        description: "Pesan validasi di bawah select.",
+        description: "Validation error message shown below the select.",
       },
     ],
     keywords: ["select", "dropdown", "option", "form", "combobox"],
@@ -519,11 +513,12 @@ export function Example() {
     name: "Slider",
     category: "Forms",
     description:
-      "Kontrol rentang untuk memilih nilai numerik dengan label dan output yang jelas.",
+      "Range input control for selecting numeric values with clear labels and readout.",
     status: "Stable",
     version: "1.0.0",
     importName: "Slider",
-    code: `import { Slider } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Slider } from "@/components/ui/slider";
 
 export function Example() {
   return (
@@ -541,25 +536,25 @@ export function Example() {
         name: "value",
         type: "number[]",
         defaultValue: "—",
-        description: "Nilai slider untuk mode terkontrol.",
+        description: "Controlled slider value.",
       },
       {
         name: "min / max",
         type: "number",
         defaultValue: "0 / 100",
-        description: "Batas minimum dan maksimum nilai.",
+        description: "Minimum and maximum bounds.",
       },
       {
         name: "step",
         type: "number",
         defaultValue: "1",
-        description: "Jarak antar nilai yang dapat dipilih.",
+        description: "Increment between selectable values.",
       },
       {
         name: "onValueChange",
         type: "(value: number[]) => void",
         defaultValue: "—",
-        description: "Callback ketika nilai berubah.",
+        description: "Callback fired when the value changes.",
       },
     ],
     keywords: ["slider", "range", "input", "volume", "filter"],
@@ -569,17 +564,18 @@ export function Example() {
     name: "Avatar",
     category: "Data display",
     description:
-      "Representasi visual pengguna dengan gambar, inisial, fallback, dan status kehadiran.",
+      "User representation supporting image, initials fallback, and presence indicator.",
     status: "Stable",
     version: "1.1.0",
     importName: "Avatar",
-    code: `import { Avatar } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Avatar } from "@/components/ui/avatar";
 
 export function Example() {
   return (
     <Avatar.Group>
-      <Avatar src="/users/anisa.jpg" alt="Anisa" status="online" />
-      <Avatar fallback="BR" alt="Bima" />
+      <Avatar src="/users/alex.jpg" alt="Alex" status="online" />
+      <Avatar fallback="BR" alt="Brianna" />
       <Avatar fallback="+5" />
     </Avatar.Group>
   );
@@ -589,25 +585,25 @@ export function Example() {
         name: "src",
         type: "string",
         defaultValue: "—",
-        description: "URL gambar avatar pengguna.",
+        description: "Avatar image URL.",
       },
       {
         name: "fallback",
         type: "string",
         defaultValue: "—",
-        description: "Inisial yang tampil jika gambar tidak tersedia.",
+        description: "Initials displayed when no image is available.",
       },
       {
         name: "size",
         type: '"sm" | "md" | "lg" | "xl"',
         defaultValue: '"md"',
-        description: "Mengatur dimensi avatar.",
+        description: "Controls avatar dimensions.",
       },
       {
         name: "status",
         type: '"online" | "offline" | "busy"',
         defaultValue: "—",
-        description: "Menampilkan indikator kehadiran.",
+        description: "Displays a presence status dot.",
       },
     ],
     keywords: ["avatar", "profile", "user", "image", "presence"],
@@ -617,11 +613,12 @@ export function Example() {
     name: "Progress",
     category: "Feedback",
     description:
-      "Indikator kemajuan linear dan circular untuk proses yang statusnya dapat diukur.",
+      "Linear and circular progress indicators for measurable tasks.",
     status: "Stable",
     version: "1.0.0",
     importName: "Progress",
-    code: `import { Progress } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Progress } from "@/components/ui/progress";
 
 export function Example() {
   return (
@@ -638,25 +635,25 @@ export function Example() {
         name: "value",
         type: "number",
         defaultValue: "0",
-        description: "Nilai kemajuan saat ini.",
+        description: "Current progress value.",
       },
       {
         name: "max",
         type: "number",
         defaultValue: "100",
-        description: "Nilai maksimum kemajuan.",
+        description: "Maximum progress value.",
       },
       {
         name: "variant",
         type: '"linear" | "circular"',
         defaultValue: '"linear"',
-        description: "Mengatur bentuk indikator.",
+        description: "Indicator shape.",
       },
       {
         name: "indeterminate",
         type: "boolean",
         defaultValue: "false",
-        description: "Menampilkan proses tanpa nilai pasti.",
+        description: "Displays an indeterminate loading state.",
       },
     ],
     keywords: ["progress", "loading", "upload", "percentage", "spinner"],
@@ -666,11 +663,12 @@ export function Example() {
     name: "Skeleton",
     category: "Feedback",
     description:
-      "Placeholder konten saat data dimuat untuk menjaga kestabilan layout.",
+      "Loading placeholders that preserve layout stability while data fetches.",
     status: "Stable",
     version: "1.0.0",
     importName: "Skeleton",
-    code: `import { Skeleton } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function Example() {
   return (
@@ -688,25 +686,25 @@ export function Example() {
         name: "variant",
         type: '"text" | "circular" | "rectangular"',
         defaultValue: '"text"',
-        description: "Mengatur bentuk placeholder.",
+        description: "Placeholder shape.",
       },
       {
         name: "width",
         type: "string | number",
         defaultValue: '"100%"',
-        description: "Lebar area skeleton.",
+        description: "Skeleton width.",
       },
       {
         name: "height",
         type: "string | number",
         defaultValue: "—",
-        description: "Tinggi area skeleton.",
+        description: "Skeleton height.",
       },
       {
         name: "animation",
         type: '"pulse" | "wave" | "none"',
         defaultValue: '"pulse"',
-        description: "Mengatur gaya animasi pemuatan.",
+        description: "Loading animation style.",
       },
     ],
     keywords: ["skeleton", "loading", "placeholder", "shimmer", "content"],
@@ -716,55 +714,57 @@ export function Example() {
     name: "Dialog",
     category: "Overlays",
     description:
-      "Modal yang memfokuskan pengguna pada satu tugas, keputusan, atau informasi penting.",
+      "Modal overlay with sibling aria-hidden backdrop and Escape-key dismissal.",
     status: "Stable",
     version: "1.2.0",
     importName: "Dialog",
-    code: `import { Dialog, Button } from "@ag-ui/react";
+    code: `import { Button, Dialog } from "@adgzmn/ag-ui";
+import { useState } from "react";
 
 export function Example() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Dialog>
-      <Dialog.Trigger asChild>
-        <Button>Delete project</Button>
-      </Dialog.Trigger>
-      <Dialog.Content>
-        <Dialog.Title>Delete this project?</Dialog.Title>
-        <Dialog.Description>
-          This action cannot be undone.
-        </Dialog.Description>
-        <Dialog.Footer>
-          <Dialog.Close>Cancel</Dialog.Close>
-          <Button variant="danger">Delete</Button>
-        </Dialog.Footer>
-      </Dialog.Content>
-    </Dialog>
+    <>
+      <Button onClick={() => setOpen(true)}>Delete project</Button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Delete this project?"
+        description="This action cannot be undone."
+      >
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+          <Button variant="danger" onClick={() => setOpen(false)}>Delete</Button>
+        </div>
+      </Dialog>
+    </>
   );
 }`,
     props: [
       {
         name: "open",
         type: "boolean",
+        defaultValue: "false",
+        description: "Controls whether the dialog is visible.",
+      },
+      {
+        name: "onClose",
+        type: "() => void",
         defaultValue: "—",
-        description: "Status dialog untuk mode terkontrol.",
+        description: "Called on Escape press, backdrop click, or close button.",
       },
       {
-        name: "onOpenChange",
-        type: "(open: boolean) => void",
+        name: "title",
+        type: "string",
         defaultValue: "—",
-        description: "Callback ketika dialog dibuka atau ditutup.",
+        description: "Accessible heading linked via aria-labelledby.",
       },
       {
-        name: "size",
-        type: '"sm" | "md" | "lg"',
-        defaultValue: '"md"',
-        description: "Mengatur lebar konten dialog.",
-      },
-      {
-        name: "closeOnOverlayClick",
-        type: "boolean",
-        defaultValue: "true",
-        description: "Menutup dialog saat backdrop dipilih.",
+        name: "description",
+        type: "string",
+        defaultValue: "—",
+        description: "Optional description linked via aria-describedby.",
       },
     ],
     keywords: ["dialog", "modal", "popup", "confirmation", "overlay"],
@@ -774,11 +774,12 @@ export function Example() {
     name: "Dropdown menu",
     category: "Navigation",
     description:
-      "Menu kontekstual untuk menampilkan sekumpulan aksi tanpa memenuhi layar utama.",
+      "Contextual menu for grouping secondary actions without cluttering the screen.",
     status: "Stable",
     version: "1.1.0",
     importName: "DropdownMenu",
-    code: `import { DropdownMenu } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
 
 export function Example() {
   return (
@@ -798,25 +799,25 @@ export function Example() {
         name: "open",
         type: "boolean",
         defaultValue: "—",
-        description: "Status menu untuk mode terkontrol.",
+        description: "Controlled open state.",
       },
       {
         name: "align",
         type: '"start" | "center" | "end"',
         defaultValue: '"start"',
-        description: "Perataan menu terhadap trigger.",
+        description: "Alignment relative to the trigger.",
       },
       {
         name: "side",
         type: '"top" | "right" | "bottom" | "left"',
         defaultValue: '"bottom"',
-        description: "Posisi menu terhadap trigger.",
+        description: "Placement relative to the trigger.",
       },
       {
         name: "onOpenChange",
         type: "(open: boolean) => void",
         defaultValue: "—",
-        description: "Callback ketika menu berubah status.",
+        description: "Callback fired when open state changes.",
       },
     ],
     keywords: ["dropdown", "menu", "actions", "context menu", "popover"],
@@ -826,11 +827,12 @@ export function Example() {
     name: "Accordion",
     category: "Navigation",
     description:
-      "Konten bertingkat yang dapat dibuka dan ditutup untuk mengurangi kepadatan informasi.",
+      "Vertically stacked collapsible sections for reducing visual density.",
     status: "Stable",
     version: "1.0.0",
     importName: "Accordion",
-    code: `import { Accordion } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Accordion } from "@/components/ui/accordion";
 
 export function Example() {
   return (
@@ -838,7 +840,7 @@ export function Example() {
       <Accordion.Item value="item-1">
         <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
         <Accordion.Content>
-          Yes. It follows the WAI-ARIA pattern.
+          Yes. It follows the WAI-ARIA disclosure pattern.
         </Accordion.Content>
       </Accordion.Item>
     </Accordion>
@@ -849,25 +851,25 @@ export function Example() {
         name: "type",
         type: '"single" | "multiple"',
         defaultValue: '"single"',
-        description: "Menentukan jumlah panel yang dapat terbuka.",
+        description: "Determines how many panels can stay open.",
       },
       {
         name: "collapsible",
         type: "boolean",
         defaultValue: "false",
-        description: "Mengizinkan semua panel ditutup.",
+        description: "Allows closing all open panels.",
       },
       {
         name: "defaultValue",
         type: "string | string[]",
         defaultValue: "—",
-        description: "Panel yang terbuka secara awal.",
+        description: "Initially expanded panel value.",
       },
       {
         name: "onValueChange",
         type: "(value: string) => void",
         defaultValue: "—",
-        description: "Callback ketika panel berubah.",
+        description: "Callback fired when the active panel changes.",
       },
     ],
     keywords: ["accordion", "collapse", "faq", "disclosure", "expand"],
@@ -877,11 +879,12 @@ export function Example() {
     name: "Pagination",
     category: "Navigation",
     description:
-      "Navigasi halaman untuk dataset besar dengan previous, next, dan nomor halaman.",
+      "Page controls for large datasets with previous, next, and page numbers.",
     status: "Stable",
     version: "1.0.0",
     importName: "Pagination",
-    code: `import { Pagination } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Pagination } from "@/components/ui/pagination";
 
 export function Example() {
   return (
@@ -897,25 +900,25 @@ export function Example() {
         name: "page",
         type: "number",
         defaultValue: "1",
-        description: "Halaman aktif saat ini.",
+        description: "Current active page.",
       },
       {
         name: "totalPages",
         type: "number",
         defaultValue: "1",
-        description: "Jumlah seluruh halaman.",
+        description: "Total number of pages.",
       },
       {
         name: "siblingCount",
         type: "number",
         defaultValue: "1",
-        description: "Jumlah halaman di sekitar halaman aktif.",
+        description: "Pages displayed adjacent to the active page.",
       },
       {
         name: "onPageChange",
         type: "(page: number) => void",
         defaultValue: "—",
-        description: "Callback ketika halaman berubah.",
+        description: "Callback fired when the page changes.",
       },
     ],
     keywords: ["pagination", "pages", "next", "previous", "navigation"],
@@ -925,11 +928,13 @@ export function Example() {
     name: "Tooltip",
     category: "Overlays",
     description:
-      "Informasi singkat saat hover atau fokus tanpa mengganggu alur interaksi utama.",
+      "Brief contextual hint displayed on hover or keyboard focus.",
     status: "Stable",
     version: "1.0.0",
     importName: "Tooltip",
-    code: `import { Tooltip, Button } from "@ag-ui/react";
+    code: `// Copy-paste pattern
+import { Tooltip } from "@/components/ui/tooltip";
+import { Button } from "@adgzmn/ag-ui";
 
 export function Example() {
   return (
@@ -943,25 +948,25 @@ export function Example() {
         name: "content",
         type: "ReactNode",
         defaultValue: "—",
-        description: "Konten informasi di dalam tooltip.",
+        description: "Tooltip content.",
       },
       {
         name: "side",
         type: '"top" | "right" | "bottom" | "left"',
         defaultValue: '"top"',
-        description: "Posisi tooltip terhadap trigger.",
+        description: "Tooltip placement relative to trigger.",
       },
       {
         name: "delayDuration",
         type: "number",
         defaultValue: "300",
-        description: "Jeda sebelum tooltip muncul dalam ms.",
+        description: "Delay in milliseconds before appearing.",
       },
       {
         name: "disabled",
         type: "boolean",
         defaultValue: "false",
-        description: "Menonaktifkan tampilan tooltip.",
+        description: "Disables tooltip display.",
       },
     ],
     keywords: ["tooltip", "hint", "hover", "popover", "help"],

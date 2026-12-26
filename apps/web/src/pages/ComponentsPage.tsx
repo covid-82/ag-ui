@@ -217,7 +217,7 @@ export function ComponentsPage({ id, navigate }: ComponentsPageProps) {
                 </p>
               </div>
               <CopyButton
-                value={`import { ${component.importName} } from "@ag-ui/react";`}
+                value={`import { ${component.importName} } from "${["alert", "badge", "button", "card", "dialog", "skip-link", "tabs", "visually-hidden"].includes(component.id) ? "@adgzmn/ag-ui" : `@/components/ui/${component.id}`}";`}
                 label="Copy import"
                 className="h-9 shrink-0 rounded-xl px-3"
               />
@@ -398,19 +398,19 @@ export function ComponentsPage({ id, navigate }: ComponentsPageProps) {
               </span>
               <h3 className="mt-4 text-sm font-bold">Keyboard interaction</h3>
               <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                Gunakan{" "}
+                Use{" "}
                 <kbd className="rounded border border-[var(--line)] bg-[var(--surface-subtle)] px-1 font-mono text-[9px]">
                   Tab
                 </kbd>{" "}
-                untuk fokus dan{" "}
+                to focus and{" "}
                 <kbd className="rounded border border-[var(--line)] bg-[var(--surface-subtle)] px-1 font-mono text-[9px]">
                   Enter
                 </kbd>{" "}
-                atau{" "}
+                or{" "}
                 <kbd className="rounded border border-[var(--line)] bg-[var(--surface-subtle)] px-1 font-mono text-[9px]">
                   Space
                 </kbd>{" "}
-                untuk aktivasi.
+                to activate.
               </p>
             </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
@@ -419,8 +419,8 @@ export function ComponentsPage({ id, navigate }: ComponentsPageProps) {
               </span>
               <h3 className="mt-4 text-sm font-bold">Accessibility</h3>
               <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                Label yang jelas, focus ring yang terlihat, dan atribut ARIA
-                membantu semua pengguna berinteraksi.
+                Clear labels, visible focus rings, and ARIA attributes keep
+                controls accessible.
               </p>
             </div>
           </section>

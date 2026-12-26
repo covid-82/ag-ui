@@ -38,7 +38,7 @@ export function ChipPreview({ detailed }: { detailed?: boolean }) {
                   setChips((current) => current.filter((item) => item !== chip))
                 }
                 className="rounded-full p-0.5 hover:bg-[var(--accent)]/10"
-                aria-label={`Hapus ${chip}`}
+                aria-label={`Remove ${chip}`}
               >
                 <X className="h-3 w-3" />
               </button>
@@ -370,8 +370,8 @@ export function CarouselPreview({ detailed }: { detailed?: boolean }) {
   const [slide, setSlide] = useState(0);
   const slides = [
     {
-      title: "Design without limits",
-      subtitle: "Create something meaningful",
+      title: "Consistent design tokens",
+      subtitle: "Switch themes without rewriting styles",
       icon: Layers,
       color: "bg-violet-100 text-violet-700 dark:bg-violet-950/40",
     },
