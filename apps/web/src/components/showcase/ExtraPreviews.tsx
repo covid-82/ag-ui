@@ -19,6 +19,7 @@ const loadNavigation = () => import("./previews/NavigationPreviews");
 const loadDataDisplay = () => import("./previews/DataDisplayPreviews");
 const loadFeedback = () => import("./previews/FeedbackOverlaysPreviews");
 const loadLayout = () => import("./previews/LayoutThemeUtilityPreviews");
+const loadBlocks = () => import("./previews/BlocksPreviews");
 
 const previewMap: Partial<Record<ComponentId, LazyPreview>> = {
   "icon-button": lazyPreview(loadActions, "IconButtonPreview"),
@@ -63,6 +64,10 @@ const previewMap: Partial<Record<ComponentId, LazyPreview>> = {
   kbd: lazyPreview(loadLayout, "KbdPreview"),
   "visually-hidden": lazyPreview(loadLayout, "VisuallyHiddenPreview"),
   "skip-link": lazyPreview(loadLayout, "SkipLinkPreview"),
+  header: lazyPreview(loadBlocks, "HeaderBlockPreview"),
+  hero: lazyPreview(loadBlocks, "HeroBlockPreview"),
+  footer: lazyPreview(loadBlocks, "FooterBlockPreview"),
+  "section-header": lazyPreview(loadBlocks, "SectionHeaderBlockPreview"),
 };
 
 function PreviewFallback({ detailed }: PreviewProps) {

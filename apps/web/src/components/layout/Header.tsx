@@ -327,7 +327,7 @@ function AccentMenu({
         <div
           role="dialog"
           aria-label="Choose accent color"
-          className="animate-enter absolute right-0 top-11 z-[70] w-[280px] rounded-2xl border border-[var(--line)] bg-[var(--surface-raised)] p-4 shadow-2xl"
+          className="animate-enter fixed left-4 right-4 top-[72px] z-[70] w-auto rounded-2xl border border-[var(--line)] bg-[var(--surface-raised)] p-4 shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-[320px]"
         >
           <div className="flex items-center justify-between gap-3">
             <div>

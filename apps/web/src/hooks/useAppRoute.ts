@@ -29,7 +29,7 @@ function getInitialRoute(): Route {
 function updateMeta(route: Route) {
   let title = "AG UI — Accessible React UI components";
   let description =
-    "61 modular React and TypeScript UI components driven by CSS tokens. Light and dark mode with WCAG AA/AAA contrast.";
+    "65 modular React and TypeScript UI components driven by CSS tokens. Light and dark mode with WCAG AA/AAA contrast.";
   let path = "/";
 
   if (route.page === "components") {

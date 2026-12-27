@@ -59,9 +59,14 @@ export type ComponentId =
   | "accent-switcher"
   | "kbd"
   | "visually-hidden"
+  | "header"
+  | "hero"
+  | "footer"
+  | "section-header"
   | "skip-link";
 
 export const categories = [
+  "Blocks",
   "Actions",
   "Forms",
   "Data display",

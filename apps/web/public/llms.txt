@@ -33,4 +33,4 @@ import { Alert, Badge, Button, Card, Dialog, SkipLink, Tabs } from "@covid-82/ag
 - `/` — Component showcase with live interactive previews and category filters.
 - `/components/<id>` — Individual component preview, props reference, and copyable code.
 - `/docs` — Installation, design tokens, theming, typography, and accessibility notes.
-- `/audit` — Matrix mapping 61 UI patterns against real web and mobile product needs.
+- `/audit` — Matrix mapping 65 UI patterns against real web and mobile product needs.

@@ -86,8 +86,8 @@ apps/web      Showcase and docs site deployed to Vercel
 ```
 
 Current status:
-- `packages/ui` exports the core accessible primitives (`Alert`, `Badge`, `Button`, `ArrowButton`, `CopyButton`, `Card`, `CodeBlock`, `Dialog`, `SkipLink`, `Tabs`, `VisuallyHidden`, `useEscapeKey`, `cn`).
-- `apps/web` catalogs 61 interactive component previews across forms, navigation, data display, feedback, layout, and accessibility utilities.
+- `packages/ui` exports accessible primitives, layout blocks (`Header`, `Hero`, `Footer`, `Sidebar`, `SectionHeader`), forms (`Input`, `Textarea`, `Select`, `FormField`, `Checkbox`, `Radio`, `Switch`, `SearchInput`), data display (`Table`, `Pagination`, `EmptyState`, `Skeleton`, `Avatar`, `StatCard`), and overlays (`Drawer`, `Toast`, `Tooltip`, `DropdownMenu`, `Accordion`, `BottomNav`, `Breadcrumb`).
+- `apps/web` catalogs 65 interactive component previews across blocks, forms, navigation, data display, feedback, layout, and accessibility utilities.
 
 ## Local development
 
