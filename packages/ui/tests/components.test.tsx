@@ -1,7 +1,39 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { Alert, Button, Dialog, SkipLink, Tabs } from "../src";
+import {
+  Accordion,
+  Alert,
+  Avatar,
+  BottomNav,
+  Breadcrumb,
+  Button,
+  Checkbox,
+  Dialog,
+  Drawer,
+  DropdownMenu,
+  EmptyState,
+  Footer,
+  FormField,
+  Header,
+  Hero,
+  Input,
+  Pagination,
+  Radio,
+  SearchInput,
+  SectionHeader,
+  Select,
+  Sidebar,
+  Skeleton,
+  SkipLink,
+  StatCard,
+  Switch,
+  Table,
+  Tabs,
+  Textarea,
+  Toast,
+  Tooltip,
+} from "../src";
 
 describe("@covid-82/ag-ui components", () => {
   it("Button defaults to type=button and passes axe", async () => {
@@ -61,5 +93,85 @@ describe("@covid-82/ag-ui components", () => {
     fireEvent.click(screen.getByRole("link", { name: "Skip to main content" }));
     expect(window.location.hash).toBe(before);
     expect(document.getElementById("main-content")).toHaveFocus();
+  });
+
+  it("Layout blocks (Header, Hero, Sidebar, SectionHeader, Footer) pass axe", async () => {
+    const { container } = render(
+      <div>
+        <Header
+          brand={<span>AG UI</span>}
+          items={[{ label: "Home", active: true }, { label: "Docs" }]}
+          actions={<Button size="sm">Sign in</Button>}
+        />
+        <Hero
+          eyebrow="UI Library"
+          title="Predictable React components"
+          description="Contrast-paired tokens and keyboard behavior."
+          actions={<Button variant="accent">Get started</Button>}
+        />
+        <SectionHeader title="Metrics" description="Snapshot" />
+        <Sidebar
+          header="Admin"
+          groups={[{ label: "Menu", items: [{ label: "Overview", active: true }] }]}
+        />
+        <Footer
+          brand="AG UI"
+          columns={[{ heading: "Links", links: [{ label: "Docs", href: "#docs" }] }]}
+          copyright="© 2026 AG UI"
+        />
+      </div>,
+    );
+    expect(screen.getByRole("heading", { name: "Predictable React components" })).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("Forms, DataDisplay, and Overlays render cleanly and pass axe", async () => {
+    const onSwitch = vi.fn();
+    const onSearch = vi.fn();
+    const onPage = vi.fn();
+    const onSelect = vi.fn();
+    const onClose = vi.fn();
+    const { container } = render(
+      <div>
+        <FormField label="Email">
+          <Input type="email" defaultValue="hi@example.com" />
+        </FormField>
+        <FormField label="Bio">
+          <Textarea defaultValue="Hello" />
+        </FormField>
+        <FormField label="Plan">
+          <Select defaultValue="free">
+            <option value="free">Free</option>
+          </Select>
+        </FormField>
+        <Checkbox label="Accept terms" defaultChecked />
+        <Radio name="r" label="Option A" defaultChecked />
+        <Switch checked={false} onChange={onSwitch} label="Dark mode" />
+        <SearchInput value="btn" onChange={onSearch} />
+        <StatCard label="Users" value={120} delta="+12%" />
+        <Avatar alt="Adi" fallback="AG" />
+        <Skeleton />
+        <EmptyState title="Empty" description="No items yet." />
+        <Table columns={[{ key: "name", header: "Name" }]} data={[{ id: 1, name: "Button" }]} />
+        <Pagination page={1} totalPages={3} onPageChange={onPage} />
+        <Breadcrumb items={[{ label: "Home", onClick: () => {} }, { label: "Docs" }]} />
+        <Accordion items={[{ id: "1", title: "FAQ", content: "Answer" }]} />
+        <BottomNav items={[{ value: "home", label: "Home" }]} activeValue="home" onValueChange={() => {}} />
+        <DropdownMenu label="Actions" items={[{ label: "Edit", onSelect }]} />
+        <Tooltip content="Tip"><Button size="sm">Hover</Button></Tooltip>
+        <Drawer open onClose={onClose} title="Panel">Body</Drawer>
+        <Toast message="Saved" onClose={() => {}} />
+      </div>,
+    );
+    fireEvent.click(screen.getByRole("switch", { name: "Dark mode" }));
+    expect(onSwitch).toHaveBeenCalledWith(true);
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(onSearch).toHaveBeenCalledWith("");
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(onPage).toHaveBeenCalledWith(2);
+    fireEvent.click(screen.getByRole("button", { name: /Actions/i }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
